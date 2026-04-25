@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="議事録作成を、AIが90%自動化。Minutely は会議の音声から要約・タスク抽出までを瞬時に。">
+  <title>Minutely｜AI議事録自動化SaaS</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            },
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { padding-bottom: 88px; }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-white text-slate-800 antialiased">
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-pink-500"></span>
+        <span class="font-bold text-lg">Minutely</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#features" class="hover:text-brand-600">機能</a>
+        <a href="#flow" class="hover:text-brand-600">使い方</a>
+        <a href="#pricing" class="hover:text-brand-600">料金</a>
+        <a href="#cases" class="hover:text-brand-600">導入事例</a>
+        <a href="#faq" class="hover:text-brand-600">FAQ</a>
+        <a href="#reserve" class="px-4 py-2 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs">無料デモ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ヒーロー -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-pink-50"></div>
+      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-brand-100 blur-3xl opacity-60"></div>
+      <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-pink-100 blur-3xl opacity-60"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 pt-20 pb-16 md:pt-32 md:pb-24">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">NEW｜GPT-5 対応</span>
+          <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
+            議事録作成を、<br>
+            <span class="gradient-text">AIが90%自動化。</span>
+          </h1>
+          <p class="mt-6 text-base md:text-lg text-slate-600 leading-relaxed">
+            会議の音声をアップロードするだけ。文字起こし・要約・決定事項・ToDo抽出までを<br class="hidden md:block">
+            数分で完了。チームの議事録作業を、もうゼロにしませんか。
+          </p>
+          <div class="mt-10 flex flex-col sm:flex-row justify-center gap-3">
+            <a href="#reserve" class="px-7 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-lg">
+              無料デモを試す（30秒で開始）
+            </a>
+            <a href="#features" class="px-7 py-3 rounded-full border border-slate-300 text-slate-700 hover:bg-slate-50">
+              機能を見る
+            </a>
+          </div>
+          <p class="mt-4 text-xs text-slate-500">クレジットカード不要 / 14日間無料トライアル</p>
+        </div>
+
+        <!-- ヒーローモック -->
+        <div class="mt-16 md:mt-20 relative">
+          <div class="relative max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80"
+                 alt="" loading="lazy" class="w-full aspect-video object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ロゴ -->
+    <section class="py-10 border-y border-slate-100">
+      <div class="max-w-6xl mx-auto px-4">
+        <p class="text-center text-xs text-slate-500 tracking-widest">TRUSTED BY 500+ TEAMS</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3 text-slate-400 font-bold text-sm">
+          <span>ACME Corp</span><span>Globex</span><span>Initech</span><span>Umbrella</span><span>Soylent</span><span>Hooli</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 機能 -->
+    <section id="features" class="py-16 md:py-28">
+      <div class="max-w-6xl mx-auto px-4">
+        <p class="text-center text-xs tracking-[0.3em] text-brand-600">FEATURES</p>
+        <h2 class="mt-2 text-center text-3xl md:text-4xl font-extrabold">議事録の"面倒"を、ぜんぶ自動化</h2>
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <div class="p-8 rounded-2xl border border-slate-100 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 grid place-items-center font-bold">①</div>
+            <h3 class="mt-5 font-bold text-lg">高精度な文字起こし</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">日本語特化の音声認識で精度98%。話者識別と専門用語の辞書登録に対応。</p>
+          </div>
+          <div class="p-8 rounded-2xl border border-slate-100 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 grid place-items-center font-bold">②</div>
+            <h3 class="mt-5 font-bold text-lg">3行サマリー自動生成</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">最新LLMが会議の要点を3行で要約。決定事項・ToDoも箇条書きで抽出。</p>
+          </div>
+          <div class="p-8 rounded-2xl border border-slate-100 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 grid place-items-center font-bold">③</div>
+            <h3 class="mt-5 font-bold text-lg">Slack / Notion 連携</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">完成した議事録をワンクリックで配信。タスクは自動で担当者に通知されます。</p>
+          </div>
+          <div class="p-8 rounded-2xl border border-slate-100 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 grid place-items-center font-bold">④</div>
+            <h3 class="mt-5 font-bold text-lg">エンタープライズ・セキュリティ</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">ISO27001 / SOC2 Type II 取得。データは国内リージョンで暗号化保存。</p>
+          </div>
+          <div class="p-8 rounded-2xl border border-slate-100 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 grid place-items-center font-bold">⑤</div>
+            <h3 class="mt-5 font-bold text-lg">テンプレート機能</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">商談・1on1・ブレストなど、用途別のフォーマットを自由にカスタマイズ。</p>
+          </div>
+          <div class="p-8 rounded-2xl border border-slate-100 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 grid place-items-center font-bold">⑥</div>
+            <h3 class="mt-5 font-bold text-lg">議事録検索AI</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">過去の議事録に対して自然言語で質問。「先月の競合分析の結論は？」と聞くだけ。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 使い方 -->
+    <section id="flow" class="py-16 md:py-28 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4">
+        <p class="text-center text-xs tracking-[0.3em] text-brand-600">HOW IT WORKS</p>
+        <h2 class="mt-2 text-center text-3xl md:text-4xl font-extrabold">3ステップで完了</h2>
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <div class="p-8 bg-white rounded-2xl">
+            <div class="text-5xl font-extrabold gradient-text">01</div>
+            <h3 class="mt-3 font-bold text-lg">音声をアップロード</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Zoom / Teams / Google Meet の録画にも対応。ドラッグ&ドロップで完了。</p>
+          </div>
+          <div class="p-8 bg-white rounded-2xl">
+            <div class="text-5xl font-extrabold gradient-text">02</div>
+            <h3 class="mt-3 font-bold text-lg">AIが自動で議事録化</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">60分の会議が約3分で議事録に。文字起こし・要約・タスクをまとめて出力。</p>
+          </div>
+          <div class="p-8 bg-white rounded-2xl">
+            <div class="text-5xl font-extrabold gradient-text">03</div>
+            <h3 class="mt-3 font-bold text-lg">チームに共有</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Slack / Notion / Email にワンクリック配信。共有漏れもゼロに。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 料金 -->
+    <section id="pricing" class="py-16 md:py-28">
+      <div class="max-w-6xl mx-auto px-4">
+        <p class="text-center text-xs tracking-[0.3em] text-brand-600">PRICING</p>
+        <h2 class="mt-2 text-center text-3xl md:text-4xl font-extrabold">シンプルな料金体系</h2>
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <div class="p-8 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-lg">Starter</h3>
+            <p class="mt-2 text-sm text-slate-500">個人・小規模チーム向け</p>
+            <p class="mt-6 text-3xl font-extrabold">¥1,980<span class="text-base font-medium text-slate-500">/月</span></p>
+            <ul class="mt-6 space-y-2 text-sm text-slate-600">
+              <li>✓ 月10時間まで</li>
+              <li>✓ 基本テンプレート</li>
+              <li>✓ Slack連携</li>
+            </ul>
+            <a href="#reserve" class="mt-8 block text-center px-5 py-3 rounded-full border border-slate-300">無料で試す</a>
+          </div>
+          <div class="p-8 rounded-2xl border-2 border-brand-600 bg-brand-50 relative">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold">人気</span>
+            <h3 class="font-bold text-lg">Business</h3>
+            <p class="mt-2 text-sm text-slate-500">10〜50名のチームに最適</p>
+            <p class="mt-6 text-3xl font-extrabold">¥9,800<span class="text-base font-medium text-slate-500">/月</span></p>
+            <ul class="mt-6 space-y-2 text-sm text-slate-600">
+              <li>✓ 月100時間まで</li>
+              <li>✓ カスタムテンプレート</li>
+              <li>✓ Notion / Salesforce 連携</li>
+              <li>✓ 優先サポート</li>
+            </ul>
+            <a href="#reserve" class="mt-8 block text-center px-5 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold">無料で試す</a>
+          </div>
+          <div class="p-8 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-lg">Enterprise</h3>
+            <p class="mt-2 text-sm text-slate-500">大規模・セキュア要件</p>
+            <p class="mt-6 text-3xl font-extrabold">お問い合わせ</p>
+            <ul class="mt-6 space-y-2 text-sm text-slate-600">
+              <li>✓ 利用時間 無制限</li>
+              <li>✓ SSO / SAML</li>
+              <li>✓ 専用環境・SLA</li>
+              <li>✓ カスタマーサクセス</li>
+            </ul>
+            <a href="#reserve" class="mt-8 block text-center px-5 py-3 rounded-full border border-slate-300">相談する</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 導入事例 -->
+    <section id="cases" class="py-16 md:py-28 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4">
+        <p class="text-center text-xs tracking-[0.3em] text-brand-600">CASE STUDIES</p>
+        <h2 class="mt-2 text-center text-3xl md:text-4xl font-extrabold">導入企業の声</h2>
+        <div class="mt-14 grid gap-6 md:grid-cols-2">
+          <article class="p-8 bg-white rounded-2xl">
+            <p class="text-sm text-slate-500">株式会社ACME（IT・SaaS）</p>
+            <p class="mt-4 text-base text-slate-700 leading-relaxed">「議事録作成にかけていた週8時間がほぼゼロに。生まれた時間で営業活動が15%増えました。」</p>
+            <p class="mt-6 text-xs text-slate-500">— 営業企画部 部長 田中様</p>
+          </article>
+          <article class="p-8 bg-white rounded-2xl">
+            <p class="text-sm text-slate-500">Globex 株式会社（製造業）</p>
+            <p class="mt-4 text-base text-slate-700 leading-relaxed">「決定事項とToDoが自動で抽出されるので、抜け漏れによる手戻りが激減しました。」</p>
+            <p class="mt-6 text-xs text-slate-500">— 経営企画室 マネージャー 佐藤様</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 md:py-28">
+      <div class="max-w-3xl mx-auto px-4">
+        <p class="text-center text-xs tracking-[0.3em] text-brand-600">FAQ</p>
+        <h2 class="mt-2 text-center text-3xl md:text-4xl font-extrabold">よくあるご質問</h2>
+        <div class="mt-10 space-y-3">
+          <details class="p-5 bg-slate-50 rounded-2xl">
+            <summary class="font-bold cursor-pointer">対応している会議ツールは？</summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Zoom / Microsoft Teams / Google Meet の録画ファイルに加え、一般的な音声・動画形式（mp3/mp4/wav/m4a）に対応しています。</p>
+          </details>
+          <details class="p-5 bg-slate-50 rounded-2xl">
+            <summary class="font-bold cursor-pointer">機密情報の扱いは安全ですか？</summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">国内リージョンで暗号化保存し、ISO27001 / SOC2 Type II を取得しています。学習データへの利用は一切ありません。</p>
+          </details>
+          <details class="p-5 bg-slate-50 rounded-2xl">
+            <summary class="font-bold cursor-pointer">無料トライアル後に自動課金されますか？</summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">いいえ。クレジットカード登録は不要のため、トライアル終了後に自動課金されることはありません。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 予約 / CTA -->
+    <section id="reserve" class="relative py-20 md:py-28 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-700 via-brand-600 to-pink-500"></div>
+      <div class="relative max-w-3xl mx-auto px-4 text-center text-white">
+        <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">
+          まずは30秒で、<br>
+          AI議事録を体験してみませんか？
+        </h2>
+        <p class="mt-5 text-white/85 leading-relaxed">
+          14日間の無料トライアル。クレジットカード不要、いつでも解約可能です。
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row justify-center gap-3">
+          <a href="#" class="px-7 py-3 rounded-full bg-white text-brand-700 font-bold shadow-xl">
+            無料デモを試す →
+          </a>
+          <a href="#" class="px-7 py-3 rounded-full border border-white/70 text-white">
+            営業に相談する
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-10 border-t border-slate-100 text-center text-xs text-slate-500">
+    <p>© 2026 Minutely, Inc. ポートフォリオサンプル</p>
+  </footer>
+
+  <!-- 固定フッターCTA -->
+  <div class="fixed bottom-0 inset-x-0 z-50 p-3 bg-white/95 backdrop-blur border-t border-slate-200 md:left-auto md:right-6 md:bottom-6 md:p-0 md:border-0 md:bg-transparent md:backdrop-blur-0">
+    <a href="#reserve"
+       class="block w-full md:w-auto text-center px-6 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-lg md:shadow-xl">
+      無料デモを試す
+    </a>
+  </div>
+
+</body>
+</html>

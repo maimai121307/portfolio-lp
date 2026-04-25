@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="炭火と季節の旬を愉しむ、隠れ家ダイニング『煌-kirameki-』。">
+  <title>煌 -kirameki-｜炭火と旬の隠れ家ダイニング</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#fbf6ee',
+              100: '#f5e8d2',
+              500: '#c98a3c',
+              600: '#a56b22',
+              700: '#7c4d18',
+              900: '#3a2410',
+            },
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
+            serif: ['"Shippori Mincho"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { padding-bottom: 88px; }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-brand-50 text-slate-800 antialiased">
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-40 bg-brand-900/95 backdrop-blur text-white">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="#top" class="font-serif font-bold text-xl tracking-widest">煌-kirameki-</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#concept" class="hover:text-brand-100">コンセプト</a>
+        <a href="#menu" class="hover:text-brand-100">メニュー</a>
+        <a href="#voice" class="hover:text-brand-100">お客様の声</a>
+        <a href="#info" class="hover:text-brand-100">店舗情報</a>
+        <a href="#reserve" class="px-4 py-2 rounded-full bg-brand-500 text-white text-xs hover:bg-brand-600">席を予約</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ヒーロー -->
+    <section class="relative isolate">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80"
+           alt="" loading="eager"
+           class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-900/70 via-brand-900/30 to-brand-900/80"></div>
+      <div class="relative max-w-6xl mx-auto px-4 py-28 md:py-44 text-white text-center">
+        <p class="text-xs tracking-[0.5em] text-brand-100">SUMIBI &amp; SHUN</p>
+        <h1 class="mt-4 font-serif text-4xl md:text-6xl font-black leading-tight">
+          炭火と旬を、<br>静かに愉しむ。
+        </h1>
+        <p class="mt-6 text-base md:text-lg text-white/90 max-w-xl mx-auto leading-relaxed">
+          路地裏の隠れ家で、季節の食材と日本酒が織りなす特別な一夜を。
+        </p>
+        <div class="mt-10 flex flex-wrap justify-center gap-3">
+          <a href="#reserve" class="px-7 py-3 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-xl">
+            席を予約する →
+          </a>
+          <a href="#menu" class="px-7 py-3 rounded-full border border-white/70 text-white">メニューを見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- コンセプト -->
+    <section id="concept" class="py-16 md:py-24">
+      <div class="max-w-5xl mx-auto px-4 grid gap-10 md:grid-cols-2 items-center">
+        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1000&q=80"
+             alt="" loading="lazy" class="w-full rounded-3xl shadow-md aspect-[4/3] object-cover">
+        <div>
+          <p class="text-xs tracking-[0.3em] text-brand-700">CONCEPT</p>
+          <h2 class="mt-2 font-serif text-2xl md:text-3xl font-bold leading-snug">
+            産地を訪ね、<br>炭火で引き出す。
+          </h2>
+          <p class="mt-5 text-sm md:text-base text-slate-700 leading-loose">
+            店主自らが全国の生産者を訪ね、選び抜いた食材だけをお出しします。<br>
+            紀州備長炭の遠赤外線で素材本来の旨みを最大限に引き出した、<br>
+            一皿ひと皿に物語が宿る料理を。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- メニュー -->
+    <section id="menu" class="py-16 md:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <p class="text-center text-xs tracking-[0.3em] text-brand-700">MENU</p>
+        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">本日の品書き</h2>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <article class="rounded-3xl overflow-hidden bg-brand-50 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80" alt="" loading="lazy" class="w-full h-52 object-cover">
+            <div class="p-6">
+              <p class="text-xs text-brand-700">COURSE</p>
+              <h3 class="mt-1 font-serif font-bold text-lg">旬の8品 おまかせ</h3>
+              <p class="mt-3 text-sm text-slate-600">先付から〆の土鍋ご飯まで、季節の8品を堪能。</p>
+              <p class="mt-4 font-serif text-2xl text-brand-700">¥8,800</p>
+            </div>
+          </article>
+          <article class="rounded-3xl overflow-hidden bg-brand-50 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=800&q=80" alt="" loading="lazy" class="w-full h-52 object-cover">
+            <div class="p-6">
+              <p class="text-xs text-brand-700">COURSE</p>
+              <h3 class="mt-1 font-serif font-bold text-lg">特選 雪月花コース</h3>
+              <p class="mt-3 text-sm text-slate-600">A5和牛・天然鮮魚・松茸を含む全12品。記念日に。</p>
+              <p class="mt-4 font-serif text-2xl text-brand-700">¥15,000</p>
+            </div>
+          </article>
+          <article class="rounded-3xl overflow-hidden bg-brand-50 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="" loading="lazy" class="w-full h-52 object-cover">
+            <div class="p-6">
+              <p class="text-xs text-brand-700">DRINK</p>
+              <h3 class="mt-1 font-serif font-bold text-lg">日本酒ペアリング</h3>
+              <p class="mt-3 text-sm text-slate-600">料理に合わせて全国の銘酒5種をご提案。</p>
+              <p class="mt-4 font-serif text-2xl text-brand-700">+¥4,500</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- お客様の声 -->
+    <section id="voice" class="py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4">
+        <p class="text-center text-xs tracking-[0.3em] text-brand-700">VOICE</p>
+        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">お客様の声</h2>
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <blockquote class="p-8 bg-white rounded-3xl shadow-sm">
+            <p class="text-sm text-slate-700 leading-relaxed">「炭火の香り、旬の素材、静かな空間。妻の誕生日に伺いましたが、忘れられない一夜になりました。」</p>
+            <footer class="mt-4 text-xs text-slate-500">— T.K さん / 40代</footer>
+          </blockquote>
+          <blockquote class="p-8 bg-white rounded-3xl shadow-sm">
+            <p class="text-sm text-slate-700 leading-relaxed">「日本酒ペアリングが本当に素晴らしく、料理との相性に毎回驚かされます。月一度の楽しみです。」</p>
+            <footer class="mt-4 text-xs text-slate-500">— S.H さん / 30代</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 店舗情報 -->
+    <section id="info" class="py-16 md:py-24 bg-white">
+      <div class="max-w-3xl mx-auto px-4">
+        <p class="text-center text-xs tracking-[0.3em] text-brand-700">INFORMATION</p>
+        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">店舗情報</h2>
+        <dl class="mt-10 divide-y divide-brand-100 border-y border-brand-100">
+          <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+            <dt class="font-bold text-brand-700">住所</dt>
+            <dd class="col-span-2 text-slate-700">東京都港区南青山X-X-X</dd>
+          </div>
+          <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+            <dt class="font-bold text-brand-700">営業時間</dt>
+            <dd class="col-span-2 text-slate-700">17:30 - 23:00（L.O. 22:00）</dd>
+          </div>
+          <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+            <dt class="font-bold text-brand-700">定休日</dt>
+            <dd class="col-span-2 text-slate-700">日曜・月曜</dd>
+          </div>
+          <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+            <dt class="font-bold text-brand-700">座席</dt>
+            <dd class="col-span-2 text-slate-700">カウンター8席 / 個室2部屋（4名様まで）</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 予約 -->
+    <section id="reserve" class="py-20 md:py-28 bg-brand-900 text-white">
+      <div class="max-w-3xl mx-auto px-4 text-center">
+        <p class="text-xs tracking-[0.5em] text-brand-100">RESERVATION</p>
+        <h2 class="mt-3 font-serif text-2xl md:text-3xl font-bold">特別な一夜を、ご予約ください</h2>
+        <p class="mt-5 text-white/85 leading-relaxed">
+          完全予約制／お早めのご予約をおすすめいたします。<br class="hidden md:block">
+          記念日のご相談も承ります。
+        </p>
+        <a href="#" class="inline-block mt-8 px-10 py-4 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-xl">
+          席を予約する →
+        </a>
+        <p class="mt-4 text-xs text-white/60">TEL: 03-XXXX-XXXX</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-10 bg-brand-900 text-center text-xs text-white/60">
+    <p>© 2026 煌-kirameki-. ポートフォリオサンプル</p>
+  </footer>
+
+  <!-- 固定フッターCTA -->
+  <div class="fixed bottom-0 inset-x-0 z-50 p-3 bg-white/95 backdrop-blur border-t border-brand-100 md:left-auto md:right-6 md:bottom-6 md:p-0 md:border-0 md:bg-transparent md:backdrop-blur-0">
+    <a href="#reserve"
+       class="block w-full md:w-auto text-center px-6 py-3 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-lg md:shadow-xl">
+      席を予約する
+    </a>
+  </div>
+
+</body>
+</html>
