@@ -3,27 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="炭火と季節の旬を愉しむ、隠れ家ダイニング『煌-kirameki-』。">
-  <title>煌 -kirameki-｜炭火と旬の隠れ家ダイニング</title>
+  <meta name="description" content="煌-kirameki-｜紀州備長炭と季節の旬を愉しむ、表参道の隠れ家ダイニング。記念日・接待のご予約承ります。">
+  <title>煌-kirameki-｜炭火と旬の隠れ家ダイニング</title>
 
+  <!-- Tailwind CSS (Play CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            brand: {
-              50:  '#fbf6ee',
-              100: '#f5e8d2',
-              500: '#c98a3c',
-              600: '#a56b22',
-              700: '#7c4d18',
-              900: '#3a2410',
+            kinari: {
+              50:  '#faf6ee',
+              100: '#f3ebd9',
+              200: '#e7d8b8',
+            },
+            kogane: {
+              300: '#e0bd72',
+              400: '#caa14e',
+              500: '#a98232',
+              600: '#876521',
+              700: '#604617',
+            },
+            shu: {
+              400: '#c8553d',
+              500: '#a83d2a',
+              600: '#822c1f',
+            },
+            sumi: {
+              700: '#3d3329',
+              800: '#2a221b',
+              900: '#1a1410',
             },
           },
           fontFamily: {
-            sans: ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
+            sans:  ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
             serif: ['"Shippori Mincho"', 'serif'],
+            en:    ['"Cormorant Garamond"', 'serif'],
           },
         },
       },
@@ -31,184 +47,872 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
   <style>
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 56px;
+    }
     body { padding-bottom: 88px; }
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
     }
+    /* 和紙風背景 */
+    .washi-bg {
+      background-color: #faf6ee;
+      background-image:
+        radial-gradient(rgba(96,70,23,0.05) 1px, transparent 1px),
+        radial-gradient(rgba(96,70,23,0.04) 1px, transparent 1px);
+      background-position: 0 0, 8px 8px;
+      background-size: 16px 16px;
+    }
+    /* 縦書き */
+    .vertical {
+      writing-mode: vertical-rl;
+      -ms-writing-mode: tb-rl;
+    }
+    /* FAQ */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .25s ease; }
+    /* ステップ点線 */
+    .step-line {
+      background-image: linear-gradient(180deg, rgba(169,130,50,.5) 50%, transparent 50%);
+      background-size: 1px 12px;
+      background-repeat: repeat-y;
+    }
+    /* タイトル装飾（毛筆風アンダーライン） */
+    .brush-line::after {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 2px;
+      margin: 1.25rem auto 0;
+      background: linear-gradient(90deg, transparent, #a98232 30%, #a98232 70%, transparent);
+    }
   </style>
 </head>
 
-<body class="font-sans bg-brand-50 text-slate-800 antialiased">
+<body class="font-sans bg-kinari-50 text-sumi-800 antialiased">
 
-  <!-- ヘッダー -->
-  <header class="sticky top-0 z-40 bg-brand-900/95 backdrop-blur text-white">
+  <!-- ============ ヘッダー ============ -->
+  <header class="sticky top-0 z-40 bg-sumi-900/95 backdrop-blur border-b border-kogane-700/40 text-kinari-50">
     <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-      <a href="#top" class="font-serif font-bold text-xl tracking-widest">煌-kirameki-</a>
-      <nav class="hidden md:flex items-center gap-6 text-sm">
-        <a href="#concept" class="hover:text-brand-100">コンセプト</a>
-        <a href="#menu" class="hover:text-brand-100">メニュー</a>
-        <a href="#voice" class="hover:text-brand-100">お客様の声</a>
-        <a href="#info" class="hover:text-brand-100">店舗情報</a>
-        <a href="#reserve" class="px-4 py-2 rounded-full bg-brand-500 text-white text-xs hover:bg-brand-600">席を予約</a>
+      <a href="#top" class="flex items-baseline gap-2">
+        <span class="font-serif text-xl tracking-widest text-kogane-300">煌</span>
+        <span class="hidden sm:inline font-en italic text-xs tracking-[0.3em] text-kinari-100/80">— kirameki —</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-xs tracking-wider text-kinari-100/90">
+        <a href="#scenes" class="hover:text-kogane-300">こんな夜に</a>
+        <a href="#reasons" class="hover:text-kogane-300">こだわり</a>
+        <a href="#menu" class="hover:text-kogane-300">お品書き</a>
+        <a href="#seasonal" class="hover:text-kogane-300">季節の一皿</a>
+        <a href="#voice" class="hover:text-kogane-300">お客様の声</a>
+        <a href="#info" class="hover:text-kogane-300">店舗情報</a>
+        <a href="#reserve"
+           class="ml-2 px-4 py-2 rounded-full border border-kogane-400 text-kogane-300 tracking-widest hover:bg-kogane-500 hover:text-sumi-900 transition">
+          席を予約
+        </a>
       </nav>
     </div>
   </header>
 
   <main id="top">
 
-    <!-- ヒーロー -->
-    <section class="relative isolate">
-      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80"
+    <!-- ============ FV ============ -->
+    <section class="relative isolate overflow-hidden bg-sumi-900">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80"
            alt="" loading="eager"
-           class="absolute inset-0 w-full h-full object-cover">
-      <div class="absolute inset-0 bg-gradient-to-b from-brand-900/70 via-brand-900/30 to-brand-900/80"></div>
-      <div class="relative max-w-6xl mx-auto px-4 py-28 md:py-44 text-white text-center">
-        <p class="text-xs tracking-[0.5em] text-brand-100">SUMIBI &amp; SHUN</p>
-        <h1 class="mt-4 font-serif text-4xl md:text-6xl font-black leading-tight">
-          炭火と旬を、<br>静かに愉しむ。
+           class="absolute inset-0 w-full h-full object-cover opacity-70">
+      <div class="absolute inset-0 bg-gradient-to-br from-sumi-900/85 via-sumi-900/55 to-sumi-900/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-sumi-900/85 via-transparent to-sumi-900/40"></div>
+
+      <div class="relative max-w-6xl mx-auto px-5 pt-24 pb-28 md:pt-40 md:pb-48 text-kinari-50">
+        <p class="font-en italic text-kogane-300 text-sm md:text-base tracking-[0.4em]">— kirameki —</p>
+        <h1 class="mt-6 font-serif font-medium text-[2.1rem] leading-[1.45] md:text-6xl md:leading-[1.3]">
+          炭火と旬を、<br>
+          静かに、愉しむ。
         </h1>
-        <p class="mt-6 text-base md:text-lg text-white/90 max-w-xl mx-auto leading-relaxed">
-          路地裏の隠れ家で、季節の食材と日本酒が織りなす特別な一夜を。
+        <p class="mt-7 text-sm md:text-lg text-kinari-100/90 leading-loose max-w-md md:max-w-xl">
+          路地裏の隠れ家で、紀州備長炭が引き出す<br class="md:hidden">
+          季節の旨みと、全国の銘酒が織りなす<br>
+          忘れがたい一夜を。
         </p>
-        <div class="mt-10 flex flex-wrap justify-center gap-3">
-          <a href="#reserve" class="px-7 py-3 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-xl">
-            席を予約する →
+
+        <div class="mt-10 flex flex-col sm:flex-row gap-3">
+          <a href="#reserve"
+             class="inline-flex items-center justify-center px-8 py-4 rounded-full
+                    bg-kogane-500 text-sumi-900 font-medium tracking-widest
+                    shadow-lg hover:shadow-xl hover:bg-kogane-400 hover:-translate-y-0.5 transition">
+            席を予約する
+            <span class="ml-2">→</span>
           </a>
-          <a href="#menu" class="px-7 py-3 rounded-full border border-white/70 text-white">メニューを見る</a>
+          <a href="#menu"
+             class="inline-flex items-center justify-center px-8 py-4 rounded-full
+                    border border-kogane-400 text-kogane-300 tracking-widest hover:bg-sumi-800/60 transition">
+            お品書きを見る
+          </a>
         </div>
+
+        <p class="mt-6 text-xs text-kinari-100/70 tracking-wider">
+          ＼完全予約制／ カウンター8席・個室2部屋（最大4名様）
+        </p>
       </div>
     </section>
 
-    <!-- コンセプト -->
-    <section id="concept" class="py-16 md:py-24">
-      <div class="max-w-5xl mx-auto px-4 grid gap-10 md:grid-cols-2 items-center">
-        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1000&q=80"
-             alt="" loading="lazy" class="w-full rounded-3xl shadow-md aspect-[4/3] object-cover">
-        <div>
-          <p class="text-xs tracking-[0.3em] text-brand-700">CONCEPT</p>
-          <h2 class="mt-2 font-serif text-2xl md:text-3xl font-bold leading-snug">
-            産地を訪ね、<br>炭火で引き出す。
+    <!-- ============ こんな夜に ============ -->
+    <section id="scenes" class="washi-bg py-20 md:py-28">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-kogane-600 tracking-[0.3em] text-sm">For your special night</p>
+          <h2 class="mt-4 font-serif text-2xl md:text-4xl text-sumi-900 leading-snug brush-line">
+            こんな夜に、お越しください。
           </h2>
-          <p class="mt-5 text-sm md:text-base text-slate-700 leading-loose">
-            店主自らが全国の生産者を訪ね、選び抜いた食材だけをお出しします。<br>
-            紀州備長炭の遠赤外線で素材本来の旨みを最大限に引き出した、<br>
-            一皿ひと皿に物語が宿る料理を。
+        </div>
+
+        <ul class="mt-14 grid gap-5 md:grid-cols-3">
+          <li class="p-7 bg-white/70 backdrop-blur rounded-2xl border border-kinari-200">
+            <p class="font-en italic text-kogane-500 text-2xl">01</p>
+            <h3 class="mt-2 font-serif text-lg text-sumi-900">記念日・誕生日</h3>
+            <p class="mt-3 text-sm text-sumi-700 leading-loose">
+              大切な人と過ごす、二人だけの時間。<br>
+              事前にご相談いただければ、サプライズの演出もお手伝いいたします。
+            </p>
+          </li>
+          <li class="p-7 bg-white/70 backdrop-blur rounded-2xl border border-kinari-200">
+            <p class="font-en italic text-kogane-500 text-2xl">02</p>
+            <h3 class="mt-2 font-serif text-lg text-sumi-900">大切な接待・会食</h3>
+            <p class="mt-3 text-sm text-sumi-700 leading-loose">
+              静かな完全個室で、商談や接待を。<br>
+              落ち着いた空気と確かな料理で、ビジネスシーンに格を添えます。
+            </p>
+          </li>
+          <li class="p-7 bg-white/70 backdrop-blur rounded-2xl border border-kinari-200">
+            <p class="font-en italic text-kogane-500 text-2xl">03</p>
+            <h3 class="mt-2 font-serif text-lg text-sumi-900">自分へのご褒美に</h3>
+            <p class="mt-3 text-sm text-sumi-700 leading-loose">
+              カウンター越しに、職人の手仕事を眺めながら。<br>
+              一人で訪れても気兼ねのいらない、心ほどける夜を。
+            </p>
+          </li>
+        </ul>
+
+        <div class="mt-14 text-center">
+          <p class="font-serif text-lg md:text-2xl text-sumi-900 leading-relaxed">
+            その一夜を、<span class="text-kogane-700">煌</span>が彩ります。
           </p>
         </div>
       </div>
     </section>
 
-    <!-- メニュー -->
-    <section id="menu" class="py-16 md:py-24 bg-white">
-      <div class="max-w-6xl mx-auto px-4">
-        <p class="text-center text-xs tracking-[0.3em] text-brand-700">MENU</p>
-        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">本日の品書き</h2>
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
-          <article class="rounded-3xl overflow-hidden bg-brand-50 shadow-sm">
-            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80" alt="" loading="lazy" class="w-full h-52 object-cover">
-            <div class="p-6">
-              <p class="text-xs text-brand-700">COURSE</p>
-              <h3 class="mt-1 font-serif font-bold text-lg">旬の8品 おまかせ</h3>
-              <p class="mt-3 text-sm text-slate-600">先付から〆の土鍋ご飯まで、季節の8品を堪能。</p>
-              <p class="mt-4 font-serif text-2xl text-brand-700">¥8,800</p>
-            </div>
-          </article>
-          <article class="rounded-3xl overflow-hidden bg-brand-50 shadow-sm">
-            <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=800&q=80" alt="" loading="lazy" class="w-full h-52 object-cover">
-            <div class="p-6">
-              <p class="text-xs text-brand-700">COURSE</p>
-              <h3 class="mt-1 font-serif font-bold text-lg">特選 雪月花コース</h3>
-              <p class="mt-3 text-sm text-slate-600">A5和牛・天然鮮魚・松茸を含む全12品。記念日に。</p>
-              <p class="mt-4 font-serif text-2xl text-brand-700">¥15,000</p>
-            </div>
-          </article>
-          <article class="rounded-3xl overflow-hidden bg-brand-50 shadow-sm">
-            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="" loading="lazy" class="w-full h-52 object-cover">
-            <div class="p-6">
-              <p class="text-xs text-brand-700">DRINK</p>
-              <h3 class="mt-1 font-serif font-bold text-lg">日本酒ペアリング</h3>
-              <p class="mt-3 text-sm text-slate-600">料理に合わせて全国の銘酒5種をご提案。</p>
-              <p class="mt-4 font-serif text-2xl text-brand-700">+¥4,500</p>
-            </div>
-          </article>
+    <!-- ============ こだわり ============ -->
+    <section id="reasons" class="py-20 md:py-32 bg-sumi-900 text-kinari-50">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-kogane-300 tracking-[0.3em] text-sm">Our Commitment</p>
+          <h2 class="mt-4 font-serif text-2xl md:text-4xl leading-snug">
+            煌が選ばれる<br class="md:hidden">3つの理由
+          </h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-kogane-400"></span>
+        </div>
+
+        <!-- 理由 01 -->
+        <div class="mt-16 md:mt-24 grid gap-8 md:grid-cols-2 md:items-center">
+          <div class="order-1">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1000&q=80"
+                 alt="" loading="lazy"
+                 class="w-full aspect-[4/3] object-cover rounded-3xl">
+          </div>
+          <div class="order-2 md:px-6">
+            <p class="font-en italic text-kogane-300 text-3xl md:text-4xl">壱</p>
+            <h3 class="mt-2 font-serif text-xl md:text-2xl leading-snug">
+              紀州備長炭で、<br>素材本来の旨みを引き出す
+            </h3>
+            <span class="block mt-4 w-8 h-px bg-kogane-400"></span>
+            <p class="mt-5 text-sm md:text-base text-kinari-100/85 leading-loose">
+              和歌山・紀州産の備長炭のみを使用。
+              遠赤外線の柔らかな熱で、表面はパリッと、中は驚くほどジューシーに。
+              炭の香りをまとった一品は、他では味わえない深みを宿します。
+            </p>
+          </div>
+        </div>
+
+        <!-- 理由 02 -->
+        <div class="mt-16 md:mt-24 grid gap-8 md:grid-cols-2 md:items-center">
+          <div class="order-1 md:order-2">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000&q=80"
+                 alt="" loading="lazy"
+                 class="w-full aspect-[4/3] object-cover rounded-3xl">
+          </div>
+          <div class="order-2 md:order-1 md:px-6">
+            <p class="font-en italic text-kogane-300 text-3xl md:text-4xl">弐</p>
+            <h3 class="mt-2 font-serif text-xl md:text-2xl leading-snug">
+              店主自ら産地を訪ね、<br>選び抜いた季節の食材
+            </h3>
+            <span class="block mt-4 w-8 h-px bg-kogane-400"></span>
+            <p class="mt-5 text-sm md:text-base text-kinari-100/85 leading-loose">
+              春の山菜は岐阜・郡上から、夏の鮎は四万十、秋の松茸は岩手から。
+              店主自らが生産者のもとへ足を運び、納得のいく食材だけをお出しします。
+              品書きは仕入れ次第。一期一会の味わいを、その日のうちに。
+            </p>
+          </div>
+        </div>
+
+        <!-- 理由 03 -->
+        <div class="mt-16 md:mt-24 grid gap-8 md:grid-cols-2 md:items-center">
+          <div class="order-1">
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=80"
+                 alt="" loading="lazy"
+                 class="w-full aspect-[4/3] object-cover rounded-3xl">
+          </div>
+          <div class="order-2 md:px-6">
+            <p class="font-en italic text-kogane-300 text-3xl md:text-4xl">参</p>
+            <h3 class="mt-2 font-serif text-xl md:text-2xl leading-snug">
+              路地裏の隠れ家、<br>静寂に包まれた空間
+            </h3>
+            <span class="block mt-4 w-8 h-px bg-kogane-400"></span>
+            <p class="mt-5 text-sm md:text-base text-kinari-100/85 leading-loose">
+              表参道の喧騒から一歩入った、わずか10席の小さな店。
+              黒漆喰と無垢の檜が織りなす落ち着いた佇まいの中で、
+              職人の手仕事を眺めながら、ゆったりと時を過ごしていただけます。
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- お客様の声 -->
-    <section id="voice" class="py-16 md:py-24">
-      <div class="max-w-6xl mx-auto px-4">
-        <p class="text-center text-xs tracking-[0.3em] text-brand-700">VOICE</p>
-        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">お客様の声</h2>
-        <div class="mt-12 grid gap-6 md:grid-cols-2">
-          <blockquote class="p-8 bg-white rounded-3xl shadow-sm">
-            <p class="text-sm text-slate-700 leading-relaxed">「炭火の香り、旬の素材、静かな空間。妻の誕生日に伺いましたが、忘れられない一夜になりました。」</p>
-            <footer class="mt-4 text-xs text-slate-500">— T.K さん / 40代</footer>
-          </blockquote>
-          <blockquote class="p-8 bg-white rounded-3xl shadow-sm">
-            <p class="text-sm text-slate-700 leading-relaxed">「日本酒ペアリングが本当に素晴らしく、料理との相性に毎回驚かされます。月一度の楽しみです。」</p>
-            <footer class="mt-4 text-xs text-slate-500">— S.H さん / 30代</footer>
-          </blockquote>
+    <!-- ============ お品書き ============ -->
+    <section id="menu" class="py-20 md:py-32 washi-bg">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-kogane-600 tracking-[0.3em] text-sm">Course &amp; Price</p>
+          <h2 class="mt-4 font-serif text-2xl md:text-4xl text-sumi-900 leading-snug brush-line">
+            お品書き
+          </h2>
+          <p class="mt-6 text-sm md:text-base text-sumi-700">
+            ※完全予約制・税込価格／お席料 ¥1,100 別途頂戴いたします
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <!-- 旬 8品 -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-kinari-200 flex flex-col">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-52 object-cover">
+            <div class="p-7 flex-1 flex flex-col">
+              <p class="font-en italic text-kogane-500">Course｜雅</p>
+              <h3 class="mt-1 font-serif text-xl text-sumi-900">旬の8品<br>おまかせコース</h3>
+              <p class="mt-4 text-sm text-sumi-700 leading-relaxed">
+                先付から〆の土鍋ご飯まで、その日仕入れた旬の食材を8品で仕立てます。
+              </p>
+              <ul class="mt-5 space-y-1.5 text-xs text-sumi-700">
+                <li>・先付・椀物</li>
+                <li>・お造り三種盛り</li>
+                <li>・炭火焼き（旬魚 or 季節野菜）</li>
+                <li>・揚げ物・蒸し物</li>
+                <li>・〆の土鍋ご飯／甘味</li>
+              </ul>
+              <div class="mt-auto pt-6 border-t border-kinari-200">
+                <p class="text-xs text-sumi-700/70">所要時間 120分</p>
+                <p class="mt-1 font-serif text-2xl text-kogane-700">
+                  ¥8,800<span class="text-sm text-sumi-700/70">〜</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 雪月花（推奨） -->
+          <article class="bg-sumi-900 text-kinari-50 rounded-3xl overflow-hidden flex flex-col relative md:-translate-y-2 ring-2 ring-kogane-400 shadow-2xl">
+            <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-kogane-500 text-sumi-900 text-xs tracking-wider font-medium">人気No.1</span>
+            <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=900&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-52 object-cover">
+            <div class="p-7 flex-1 flex flex-col">
+              <p class="font-en italic text-kogane-300">Course｜雪月花</p>
+              <h3 class="mt-1 font-serif text-xl">特選 雪月花<br>コース</h3>
+              <p class="mt-4 text-sm text-kinari-100/85 leading-relaxed">
+                A5和牛・天然鮮魚・季節の希少食材を含む全12品。記念日・接待に。
+              </p>
+              <ul class="mt-5 space-y-1.5 text-xs text-kinari-100/85">
+                <li>・八寸盛り合わせ</li>
+                <li>・お造り五種</li>
+                <li>・A5和牛炭火焼き</li>
+                <li>・季節の希少食材（松茸 / 河豚 等）</li>
+                <li>・〆・甘味二種</li>
+              </ul>
+              <div class="mt-auto pt-6 border-t border-kogane-700/50">
+                <p class="text-xs text-kinari-100/70">所要時間 150分</p>
+                <p class="mt-1 font-serif text-2xl text-kogane-300">
+                  ¥15,000<span class="text-sm text-kinari-100/70">〜</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 日本酒ペアリング -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-kinari-200 flex flex-col">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=900&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-52 object-cover">
+            <div class="p-7 flex-1 flex flex-col">
+              <p class="font-en italic text-kogane-500">Pairing</p>
+              <h3 class="mt-1 font-serif text-xl text-sumi-900">日本酒<br>ペアリング</h3>
+              <p class="mt-4 text-sm text-sumi-700 leading-relaxed">
+                料理に合わせて、ソムリエが全国の銘酒5種をご提案いたします。
+              </p>
+              <ul class="mt-5 space-y-1.5 text-xs text-sumi-700">
+                <li>・季節の食材に寄り添う厳選5銘柄</li>
+                <li>・各60ml ／ 計300mlのテイスティング</li>
+                <li>・希少酒・古酒もご用意</li>
+                <li>・ノンアルペアリングも承ります</li>
+              </ul>
+              <div class="mt-auto pt-6 border-t border-kinari-200">
+                <p class="text-xs text-sumi-700/70">コースに追加</p>
+                <p class="mt-1 font-serif text-2xl text-kogane-700">
+                  +¥4,500
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 記念日プラン案内 -->
+        <div class="mt-14 p-8 md:p-10 rounded-3xl bg-gradient-to-br from-sumi-800 to-sumi-900 text-kinari-50 text-center shadow-xl">
+          <p class="font-en italic text-kogane-300 tracking-[0.3em] text-sm">Anniversary Plan</p>
+          <h3 class="mt-3 font-serif text-xl md:text-2xl">記念日プラン｜花束 &amp; メッセージ皿</h3>
+          <p class="mt-4 text-sm md:text-base text-kinari-100/85 leading-loose">
+            雪月花コースに、ご用意いたします。<br>
+            お花とメッセージを添えた特製デザート皿を、<br class="hidden md:block">
+            サプライズタイミングにてご提供。<span class="text-kogane-300">+¥3,300</span>（ご予約時に承ります）
+          </p>
+          <a href="#reserve"
+             class="inline-block mt-6 px-8 py-3 rounded-full bg-kogane-500 text-sumi-900 font-medium tracking-widest hover:bg-kogane-400 transition">
+            記念日プランで予約 →
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 店舗情報 -->
-    <section id="info" class="py-16 md:py-24 bg-white">
-      <div class="max-w-3xl mx-auto px-4">
-        <p class="text-center text-xs tracking-[0.3em] text-brand-700">INFORMATION</p>
-        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">店舗情報</h2>
-        <dl class="mt-10 divide-y divide-brand-100 border-y border-brand-100">
-          <div class="grid grid-cols-3 gap-4 py-4 text-sm">
-            <dt class="font-bold text-brand-700">住所</dt>
-            <dd class="col-span-2 text-slate-700">東京都港区南青山X-X-X</dd>
-          </div>
-          <div class="grid grid-cols-3 gap-4 py-4 text-sm">
-            <dt class="font-bold text-brand-700">営業時間</dt>
-            <dd class="col-span-2 text-slate-700">17:30 - 23:00（L.O. 22:00）</dd>
-          </div>
-          <div class="grid grid-cols-3 gap-4 py-4 text-sm">
-            <dt class="font-bold text-brand-700">定休日</dt>
-            <dd class="col-span-2 text-slate-700">日曜・月曜</dd>
-          </div>
-          <div class="grid grid-cols-3 gap-4 py-4 text-sm">
-            <dt class="font-bold text-brand-700">座席</dt>
-            <dd class="col-span-2 text-slate-700">カウンター8席 / 個室2部屋（4名様まで）</dd>
-          </div>
-        </dl>
+    <!-- ============ 季節の一皿 ============ -->
+    <section id="seasonal" class="py-20 md:py-32 bg-kinari-100">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-kogane-600 tracking-[0.3em] text-sm">Seasonal Selection</p>
+          <h2 class="mt-4 font-serif text-2xl md:text-4xl text-sumi-900 leading-snug brush-line">
+            季節の一皿
+          </h2>
+          <p class="mt-6 text-sm md:text-base text-sumi-700">
+            ※仕入れ状況により内容が変わります。本日のお品書きは店頭にて。
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-4 md:grid-cols-4">
+          <figure class="relative aspect-[4/5] overflow-hidden rounded-2xl group">
+            <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=800&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-sumi-900/85 to-transparent text-kinari-50">
+              <p class="font-en italic text-kogane-300 text-xs">Spring</p>
+              <p class="mt-1 font-serif text-sm">桜鯛と若竹の椀物</p>
+            </figcaption>
+          </figure>
+          <figure class="relative aspect-[4/5] overflow-hidden rounded-2xl group">
+            <img src="https://images.unsplash.com/photo-1606854465474-1c50dad9c895?w=800&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-sumi-900/85 to-transparent text-kinari-50">
+              <p class="font-en italic text-kogane-300 text-xs">Summer</p>
+              <p class="mt-1 font-serif text-sm">四万十川 鮎の塩焼き</p>
+            </figcaption>
+          </figure>
+          <figure class="relative aspect-[4/5] overflow-hidden rounded-2xl group">
+            <img src="https://images.unsplash.com/photo-1604908554105-088645debba4?w=800&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-sumi-900/85 to-transparent text-kinari-50">
+              <p class="font-en italic text-kogane-300 text-xs">Autumn</p>
+              <p class="mt-1 font-serif text-sm">岩手産 松茸土瓶蒸し</p>
+            </figcaption>
+          </figure>
+          <figure class="relative aspect-[4/5] overflow-hidden rounded-2xl group">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-sumi-900/85 to-transparent text-kinari-50">
+              <p class="font-en italic text-kogane-300 text-xs">Winter</p>
+              <p class="mt-1 font-serif text-sm">下関 とらふぐの薄造り</p>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- 予約 -->
-    <section id="reserve" class="py-20 md:py-28 bg-brand-900 text-white">
-      <div class="max-w-3xl mx-auto px-4 text-center">
-        <p class="text-xs tracking-[0.5em] text-brand-100">RESERVATION</p>
-        <h2 class="mt-3 font-serif text-2xl md:text-3xl font-bold">特別な一夜を、ご予約ください</h2>
-        <p class="mt-5 text-white/85 leading-relaxed">
-          完全予約制／お早めのご予約をおすすめいたします。<br class="hidden md:block">
-          記念日のご相談も承ります。
-        </p>
-        <a href="#" class="inline-block mt-8 px-10 py-4 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-xl">
-          席を予約する →
-        </a>
-        <p class="mt-4 text-xs text-white/60">TEL: 03-XXXX-XXXX</p>
+    <!-- ============ お客様の声 ============ -->
+    <section id="voice" class="py-20 md:py-32 washi-bg">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-kogane-600 tracking-[0.3em] text-sm">Voice</p>
+          <h2 class="mt-4 font-serif text-2xl md:text-4xl text-sumi-900 leading-snug brush-line">
+            お客様の声
+          </h2>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+
+          <article class="p-7 rounded-3xl bg-white border border-kinari-200">
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80"
+                   alt="" loading="lazy"
+                   class="w-14 h-14 rounded-full object-cover ring-2 ring-kogane-300">
+              <div>
+                <p class="font-serif text-base text-sumi-900">T.K さん（45歳）</p>
+                <p class="text-xs text-sumi-700/70">経営者 / 港区</p>
+              </div>
+            </div>
+            <div class="mt-5 text-kogane-500 text-sm">★★★★★</div>
+            <p class="mt-3 text-sm text-sumi-800 leading-loose">
+              「妻の誕生日に伺いました。
+              炭火の香り、旬の素材、静かな空間。
+              サプライズの花束と特製デザートまでご用意いただき、忘れられない一夜になりました。」
+            </p>
+          </article>
+
+          <article class="p-7 rounded-3xl bg-white border border-kinari-200">
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=200&q=80"
+                   alt="" loading="lazy"
+                   class="w-14 h-14 rounded-full object-cover ring-2 ring-kogane-300">
+              <div>
+                <p class="font-serif text-base text-sumi-900">S.H さん（38歳）</p>
+                <p class="text-xs text-sumi-700/70">医師 / 渋谷区</p>
+              </div>
+            </div>
+            <div class="mt-5 text-kogane-500 text-sm">★★★★★</div>
+            <p class="mt-3 text-sm text-sumi-800 leading-loose">
+              「日本酒ペアリングが本当に素晴らしく、料理との相性に毎回驚かされます。
+              店主の方の食材へのこだわりが、一皿一皿から伝わってきて。
+              月一度の自分へのご褒美にしています。」
+            </p>
+          </article>
+
+          <article class="p-7 rounded-3xl bg-white border border-kinari-200">
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80"
+                   alt="" loading="lazy"
+                   class="w-14 h-14 rounded-full object-cover ring-2 ring-kogane-300">
+              <div>
+                <p class="font-serif text-base text-sumi-900">M.T さん（52歳）</p>
+                <p class="text-xs text-sumi-700/70">会社役員 / 千代田区</p>
+              </div>
+            </div>
+            <div class="mt-5 text-kogane-500 text-sm">★★★★★</div>
+            <p class="mt-3 text-sm text-sumi-800 leading-loose">
+              「大切な接待の場として愛用しています。完全個室の落ち着き、絶妙な間合いの接客、
+              そして何より料理の確かさ。商談相手の方からも『良い店だ』と必ず言っていただけます。」
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ご来店の流れ ============ -->
+    <section id="flow" class="py-20 md:py-32 bg-sumi-900 text-kinari-50">
+      <div class="max-w-4xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-kogane-300 tracking-[0.3em] text-sm">Flow</p>
+          <h2 class="mt-4 font-serif text-2xl md:text-4xl leading-snug">ご来店までの流れ</h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-kogane-400"></span>
+        </div>
+
+        <ol class="mt-14 space-y-10">
+
+          <li class="flex gap-5">
+            <div class="shrink-0 flex flex-col items-center">
+              <span class="grid place-items-center w-12 h-12 rounded-full bg-sumi-900 ring-1 ring-kogane-400 font-en italic text-kogane-300">01</span>
+              <span class="step-line w-px flex-1 mt-2"></span>
+            </div>
+            <div class="pb-2">
+              <h3 class="font-serif text-lg md:text-xl">ご予約</h3>
+              <p class="mt-3 text-sm md:text-base text-kinari-100/85 leading-loose">
+                Webフォームまたはお電話にて承ります。完全予約制のため、ご来店日の前日までにご予約ください。
+                記念日・接待のご相談も、この段階でお気軽にお伝えください。
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-5">
+            <div class="shrink-0 flex flex-col items-center">
+              <span class="grid place-items-center w-12 h-12 rounded-full bg-sumi-900 ring-1 ring-kogane-400 font-en italic text-kogane-300">02</span>
+              <span class="step-line w-px flex-1 mt-2"></span>
+            </div>
+            <div class="pb-2">
+              <h3 class="font-serif text-lg md:text-xl">事前のご確認</h3>
+              <p class="mt-3 text-sm md:text-base text-kinari-100/85 leading-loose">
+                アレルギー・苦手な食材をお伺いするご連絡を差し上げます。
+                サプライズの演出をご希望の方には、当日の進行も合わせてご相談させていただきます。
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-5">
+            <div class="shrink-0 flex flex-col items-center">
+              <span class="grid place-items-center w-12 h-12 rounded-full bg-sumi-900 ring-1 ring-kogane-400 font-en italic text-kogane-300">03</span>
+              <span class="step-line w-px flex-1 mt-2"></span>
+            </div>
+            <div class="pb-2">
+              <h3 class="font-serif text-lg md:text-xl">ご来店・お食事</h3>
+              <p class="mt-3 text-sm md:text-base text-kinari-100/85 leading-loose">
+                表参道駅A4出口から徒歩5分。路地裏の暖簾をくぐれば、別世界へ。
+                季節の趣向を凝らしたコースを、ごゆっくりとお愉しみください。
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-5">
+            <div class="shrink-0 flex flex-col items-center">
+              <span class="grid place-items-center w-12 h-12 rounded-full bg-sumi-900 ring-1 ring-kogane-400 font-en italic text-kogane-300">04</span>
+            </div>
+            <div>
+              <h3 class="font-serif text-lg md:text-xl">お見送り・次回のご案内</h3>
+              <p class="mt-3 text-sm md:text-base text-kinari-100/85 leading-loose">
+                季節ごとの新しいお品書きが整い次第、ご常連の方には先行してご案内を差し上げております。
+                次の季節も、煌でお会いできますように。
+              </p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="py-20 md:py-32 washi-bg">
+      <div class="max-w-3xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-kogane-600 tracking-[0.3em] text-sm">FAQ</p>
+          <h2 class="mt-4 font-serif text-2xl md:text-4xl text-sumi-900 leading-snug brush-line">
+            よくあるご質問
+          </h2>
+        </div>
+
+        <div class="mt-12 space-y-3">
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-white/80 open:bg-white open:ring-1 open:ring-kogane-400 border border-kinari-200">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-sumi-900 pr-4">
+                <span class="font-en italic text-kogane-600 mr-2">Q.</span>ドレスコードはありますか？
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-kogane-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-sumi-700 leading-loose">
+              特別なドレスコードはございませんが、当店の雰囲気に合わせたきれいめな装いでお越しいただけますと幸いです。
+              短パン・サンダル・ジャージ等はご遠慮いただいております。
+            </p>
+          </details>
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-white/80 open:bg-white open:ring-1 open:ring-kogane-400 border border-kinari-200">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-sumi-900 pr-4">
+                <span class="font-en italic text-kogane-600 mr-2">Q.</span>個室は予約できますか？
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-kogane-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-sumi-700 leading-loose">
+              はい、個室は2部屋（2〜4名様用）ございます。ご希望の方はご予約時にお申し付けください。
+              個室利用は雪月花コース（¥15,000〜）ご注文の方を対象としております。
+            </p>
+          </details>
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-white/80 open:bg-white open:ring-1 open:ring-kogane-400 border border-kinari-200">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-sumi-900 pr-4">
+                <span class="font-en italic text-kogane-600 mr-2">Q.</span>食物アレルギーへの対応は可能ですか？
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-kogane-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-sumi-700 leading-loose">
+              ご予約時にお知らせいただければ、可能な限り食材の変更・代替にて対応いたします。
+              重度のアレルギーがある方は、ご来店3日前までにご連絡くださいますようお願いいたします。
+            </p>
+          </details>
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-white/80 open:bg-white open:ring-1 open:ring-kogane-400 border border-kinari-200">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-sumi-900 pr-4">
+                <span class="font-en italic text-kogane-600 mr-2">Q.</span>お子様連れでも利用できますか？
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-kogane-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-sumi-700 leading-loose">
+              落ち着いた空間をご提供する関係上、誠に恐れ入りますが、小学生未満のお子様のご同伴はご遠慮いただいております。
+              小学生以上のお子様は個室利用に限りお受けしております。
+            </p>
+          </details>
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-white/80 open:bg-white open:ring-1 open:ring-kogane-400 border border-kinari-200">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-sumi-900 pr-4">
+                <span class="font-en italic text-kogane-600 mr-2">Q.</span>キャンセルポリシーを教えてください
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-kogane-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-sumi-700 leading-loose">
+              ご来店3日前までは無料、前々日は50%、前日・当日は100%のキャンセル料を頂戴しております。
+              食材の仕入れの都合上、ご理解のほどお願いいたします。
+            </p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 店舗情報 ============ -->
+    <section id="info" class="py-20 md:py-32 bg-kinari-100">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-kogane-600 tracking-[0.3em] text-sm">Information</p>
+          <h2 class="mt-4 font-serif text-2xl md:text-4xl text-sumi-900 leading-snug brush-line">
+            店舗情報
+          </h2>
+        </div>
+
+        <div class="mt-14 grid gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80"
+                 alt="" loading="lazy"
+                 class="w-full aspect-[4/3] object-cover rounded-3xl">
+          </div>
+          <dl class="divide-y divide-kinari-200 border-y border-kinari-200">
+            <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+              <dt class="font-serif text-kogane-700">店名</dt>
+              <dd class="col-span-2 text-sumi-800">煌-kirameki-</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+              <dt class="font-serif text-kogane-700">住所</dt>
+              <dd class="col-span-2 text-sumi-800">東京都港区南青山X-X-X 煌ビル 1F</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+              <dt class="font-serif text-kogane-700">最寄駅</dt>
+              <dd class="col-span-2 text-sumi-800">東京メトロ表参道駅 A4出口より徒歩5分</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+              <dt class="font-serif text-kogane-700">営業時間</dt>
+              <dd class="col-span-2 text-sumi-800">17:30 〜 23:00（L.O. 22:00）</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+              <dt class="font-serif text-kogane-700">定休日</dt>
+              <dd class="col-span-2 text-sumi-800">日曜・月曜・祝日</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+              <dt class="font-serif text-kogane-700">座席</dt>
+              <dd class="col-span-2 text-sumi-800">カウンター8席 ／ 個室2部屋（最大4名様）</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+              <dt class="font-serif text-kogane-700">電話</dt>
+              <dd class="col-span-2 text-sumi-800">03-XXXX-XXXX</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4 text-sm">
+              <dt class="font-serif text-kogane-700">支払い</dt>
+              <dd class="col-span-2 text-sumi-800">現金 ／ 各種クレジットカード ／ QR決済</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 予約フォーム ============ -->
+    <section id="reserve" class="py-20 md:py-32 bg-gradient-to-b from-sumi-900 via-sumi-800 to-sumi-900 text-kinari-50">
+      <div class="max-w-3xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-kogane-300 tracking-[0.3em] text-sm">Reservation</p>
+          <h2 class="mt-4 font-serif text-2xl md:text-4xl leading-snug">
+            ご予約
+          </h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-kogane-400"></span>
+          <p class="mt-6 text-sm md:text-base text-kinari-100/85 leading-loose">
+            完全予約制となっております。<br>
+            必要事項をご記入のうえ送信ください。<br>
+            24時間以内に担当者よりご連絡いたします。
+          </p>
+        </div>
+
+        <form action="#" method="post"
+              class="mt-12 p-6 md:p-10 bg-kinari-50 text-sumi-900 rounded-3xl shadow-2xl space-y-5"
+              onsubmit="event.preventDefault(); alert('ポートフォリオサンプルのため、フォームの送信機能は実装されていません。'); return false;">
+
+          <div>
+            <label for="f-name" class="block text-sm font-medium text-sumi-800">
+              お名前 <span class="text-shu-500 text-xs">必須</span>
+            </label>
+            <input id="f-name" name="name" type="text" required placeholder="山田 太郎"
+                   class="mt-2 w-full px-4 py-3 rounded-xl border border-kinari-200 bg-white
+                          focus:border-kogane-500 focus:ring-2 focus:ring-kogane-300/40 outline-none transition">
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-2">
+            <div>
+              <label for="f-email" class="block text-sm font-medium text-sumi-800">
+                メールアドレス <span class="text-shu-500 text-xs">必須</span>
+              </label>
+              <input id="f-email" name="email" type="email" required placeholder="example@mail.com"
+                     class="mt-2 w-full px-4 py-3 rounded-xl border border-kinari-200 bg-white
+                            focus:border-kogane-500 focus:ring-2 focus:ring-kogane-300/40 outline-none transition">
+            </div>
+            <div>
+              <label for="f-tel" class="block text-sm font-medium text-sumi-800">
+                電話番号 <span class="text-shu-500 text-xs">必須</span>
+              </label>
+              <input id="f-tel" name="tel" type="tel" required placeholder="090-1234-5678"
+                     class="mt-2 w-full px-4 py-3 rounded-xl border border-kinari-200 bg-white
+                            focus:border-kogane-500 focus:ring-2 focus:ring-kogane-300/40 outline-none transition">
+            </div>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-3">
+            <div>
+              <label for="f-date" class="block text-sm font-medium text-sumi-800">
+                ご来店日 <span class="text-shu-500 text-xs">必須</span>
+              </label>
+              <input id="f-date" name="date" type="date" required
+                     class="mt-2 w-full px-4 py-3 rounded-xl border border-kinari-200 bg-white
+                            focus:border-kogane-500 focus:ring-2 focus:ring-kogane-300/40 outline-none transition">
+            </div>
+            <div>
+              <label for="f-time" class="block text-sm font-medium text-sumi-800">ご来店時間</label>
+              <select id="f-time" name="time"
+                      class="mt-2 w-full px-4 py-3 rounded-xl border border-kinari-200 bg-white
+                             focus:border-kogane-500 focus:ring-2 focus:ring-kogane-300/40 outline-none transition">
+                <option value="">選択してください</option>
+                <option>17:30</option>
+                <option>18:00</option>
+                <option>18:30</option>
+                <option>19:00</option>
+                <option>19:30</option>
+                <option>20:00</option>
+                <option>20:30</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-people" class="block text-sm font-medium text-sumi-800">人数</label>
+              <select id="f-people" name="people"
+                      class="mt-2 w-full px-4 py-3 rounded-xl border border-kinari-200 bg-white
+                             focus:border-kogane-500 focus:ring-2 focus:ring-kogane-300/40 outline-none transition">
+                <option>1名</option>
+                <option>2名</option>
+                <option>3名</option>
+                <option>4名</option>
+                <option>5名以上（要相談）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-2">
+            <div>
+              <label for="f-course" class="block text-sm font-medium text-sumi-800">ご希望コース</label>
+              <select id="f-course" name="course"
+                      class="mt-2 w-full px-4 py-3 rounded-xl border border-kinari-200 bg-white
+                             focus:border-kogane-500 focus:ring-2 focus:ring-kogane-300/40 outline-none transition">
+                <option>旬の8品 おまかせコース ¥8,800</option>
+                <option>特選 雪月花コース ¥15,000</option>
+                <option>記念日プラン（雪月花＋花束）¥18,300</option>
+                <option>当日のおすすめで（おまかせ）</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-seat" class="block text-sm font-medium text-sumi-800">お席のご希望</label>
+              <select id="f-seat" name="seat"
+                      class="mt-2 w-full px-4 py-3 rounded-xl border border-kinari-200 bg-white
+                             focus:border-kogane-500 focus:ring-2 focus:ring-kogane-300/40 outline-none transition">
+                <option>カウンター</option>
+                <option>個室（雪月花コース以上）</option>
+                <option>どちらでも可</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="f-msg" class="block text-sm font-medium text-sumi-800">
+              ご要望・アレルギー情報（任意）
+            </label>
+            <textarea id="f-msg" name="message" rows="4" placeholder="サプライズ演出のご希望、アレルギー、苦手な食材など、お気軽にお書きください"
+                      class="mt-2 w-full px-4 py-3 rounded-xl border border-kinari-200 bg-white
+                             focus:border-kogane-500 focus:ring-2 focus:ring-kogane-300/40 outline-none transition"></textarea>
+          </div>
+
+          <label class="flex items-start gap-3 text-sm text-sumi-700 cursor-pointer">
+            <input type="checkbox" required class="mt-1 accent-kogane-500">
+            <span><a href="#" class="underline hover:text-kogane-700">プライバシーポリシー</a>および<a href="#" class="underline hover:text-kogane-700">キャンセルポリシー</a>に同意のうえ送信します</span>
+          </label>
+
+          <button type="submit"
+                  class="w-full py-4 rounded-full bg-kogane-500 text-sumi-900
+                         font-medium tracking-widest shadow-lg
+                         hover:bg-kogane-400 hover:shadow-xl hover:-translate-y-0.5 transition">
+            この内容で予約を申し込む →
+          </button>
+
+          <p class="text-center text-xs text-sumi-700/70">
+            ※24時間以内に担当者よりご連絡いたします<br>
+            ※ご予約は仮申込のため、確定はメール返信後となります
+          </p>
+        </form>
       </div>
     </section>
 
   </main>
 
-  <footer class="py-10 bg-brand-900 text-center text-xs text-white/60">
-    <p>© 2026 煌-kirameki-. ポートフォリオサンプル</p>
+  <!-- ============ フッター ============ -->
+  <footer class="py-12 bg-sumi-900 text-kinari-100 border-t border-kogane-700/30">
+    <div class="max-w-6xl mx-auto px-5 grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="font-serif text-2xl text-kogane-300 tracking-widest">煌</p>
+        <p class="mt-1 font-en italic text-[10px] tracking-[0.3em] text-kinari-100/70">— kirameki —</p>
+        <p class="mt-5 text-xs leading-relaxed text-kinari-100/80">
+          紀州備長炭と季節の旬を愉しむ<br>
+          表参道の隠れ家ダイニング。<br>
+          忘れがたい一夜を、あなたに。
+        </p>
+      </div>
+      <div class="text-sm">
+        <p class="font-serif text-kogane-300">店舗情報</p>
+        <dl class="mt-3 space-y-2 text-xs text-kinari-100/80">
+          <div><dt class="inline text-kinari-100/60">住所：</dt><dd class="inline">東京都港区南青山X-X-X 煌ビル 1F</dd></div>
+          <div><dt class="inline text-kinari-100/60">最寄駅：</dt><dd class="inline">表参道駅 A4出口より徒歩5分</dd></div>
+          <div><dt class="inline text-kinari-100/60">営業時間：</dt><dd class="inline">17:30 - 23:00（L.O.22:00）</dd></div>
+          <div><dt class="inline text-kinari-100/60">定休日：</dt><dd class="inline">日・月・祝</dd></div>
+          <div><dt class="inline text-kinari-100/60">TEL：</dt><dd class="inline">03-XXXX-XXXX</dd></div>
+        </dl>
+      </div>
+      <div class="text-sm">
+        <p class="font-serif text-kogane-300">メニュー</p>
+        <ul class="mt-3 space-y-2 text-xs text-kinari-100/80">
+          <li><a href="#scenes" class="hover:text-kogane-300">こんな夜に</a></li>
+          <li><a href="#reasons" class="hover:text-kogane-300">こだわり</a></li>
+          <li><a href="#menu" class="hover:text-kogane-300">お品書き</a></li>
+          <li><a href="#seasonal" class="hover:text-kogane-300">季節の一皿</a></li>
+          <li><a href="#voice" class="hover:text-kogane-300">お客様の声</a></li>
+          <li><a href="#faq" class="hover:text-kogane-300">よくあるご質問</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-12 text-center text-[10px] tracking-widest text-kinari-100/50">
+      © 2026 煌-kirameki-. PORTFOLIO SAMPLE.
+    </p>
   </footer>
 
-  <!-- 固定フッターCTA -->
-  <div class="fixed bottom-0 inset-x-0 z-50 p-3 bg-white/95 backdrop-blur border-t border-brand-100 md:left-auto md:right-6 md:bottom-6 md:p-0 md:border-0 md:bg-transparent md:backdrop-blur-0">
+  <!-- ============ 固定フッターCTA ============ -->
+  <div class="fixed bottom-0 inset-x-0 z-50 p-3
+              bg-sumi-900/95 backdrop-blur border-t border-kogane-700/40
+              md:left-auto md:right-6 md:bottom-6 md:p-0 md:border-0 md:bg-transparent md:backdrop-blur-0">
     <a href="#reserve"
-       class="block w-full md:w-auto text-center px-6 py-3 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-lg md:shadow-xl">
+       class="block w-full md:w-auto text-center px-7 py-3 rounded-full
+              bg-kogane-500 text-sumi-900
+              font-medium tracking-widest shadow-lg md:shadow-xl
+              hover:bg-kogane-400 hover:-translate-y-0.5 transition">
       席を予約する
     </a>
   </div>

@@ -7,7 +7,7 @@
 
 | 業種 | プロジェクト | コンセプト | 想定ターゲット |
 | --- | --- | --- | --- |
-| 美容 | [`projects/beauty-lp/`](projects/beauty-lp/index.html) | Lumière｜完全プライベート美容サロン | 30代女性／美容意識の高い層 |
+| 美容 | [`projects/beauty-lp/`](projects/beauty-lp/index.html) | Luce Beauty Salon｜30代向けフェイシャル専門エステ | 30代女性／美容意識の高い層 |
 | 飲食 | [`projects/restaurant-lp/`](projects/restaurant-lp/index.html) | 煌-kirameki-｜炭火と旬の隠れ家ダイニング | 30〜50代／記念日利用 |
 | AI系SaaS | [`projects/ai-saas-lp/`](projects/ai-saas-lp/index.html) | Minutely｜AI議事録自動化SaaS | 中堅企業の経営企画・営業企画 |
 

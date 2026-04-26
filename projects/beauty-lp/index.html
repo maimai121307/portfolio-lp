@@ -3,27 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="自分史上、最高の肌へ。完全プライベート空間の美容サロン Lumière。">
-  <title>Lumière｜完全プライベート美容サロン</title>
+  <meta name="description" content="Luce Beauty Salon｜都内のフェイシャル専門エステサロン。30代から始める本格スキンケア。完全個室・無料体験予約受付中。">
+  <title>Luce Beauty Salon｜30代から始める、本格フェイシャルエステ</title>
 
+  <!-- Tailwind CSS (Play CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            brand: {
-              50:  '#fff5f7',
-              100: '#ffe4ea',
-              500: '#e8688a',
-              600: '#d94f74',
-              700: '#b73a5c',
-              900: '#5a1c2c',
+            ivory: {
+              50:  '#faf8f5',
+              100: '#f5f1ea',
+              200: '#ebe3d6',
+            },
+            gold: {
+              300: '#e2c98e',
+              400: '#cfae6c',
+              500: '#bd9050',
+              600: '#9d7339',
+              700: '#7a5828',
+            },
+            rose: {
+              50:  '#fbf2f0',
+              100: '#f3dfdb',
+              200: '#e6c1bb',
+              300: '#d4a09a',
+              400: '#bf7f78',
+              500: '#a8665f',
+            },
+            ink: {
+              700: '#4a3f37',
+              800: '#3a322c',
+              900: '#2d2521',
             },
           },
           fontFamily: {
-            sans: ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
-            serif: ['"Shippori Mincho"', 'serif'],
+            sans:  ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
+            serif: ['"Shippori Mincho"', '"Cormorant Garamond"', 'serif'],
+            en:    ['"Cormorant Garamond"', 'serif'],
           },
         },
       },
@@ -31,187 +50,722 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
   <style>
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 56px;
+    }
     body { padding-bottom: 88px; }
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
     }
+    .gold-line {
+      display: inline-block;
+      width: 2.5rem;
+      height: 1px;
+      background-color: #bd9050;
+      vertical-align: middle;
+    }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .25s ease; }
+    .step-line {
+      background-image: linear-gradient(180deg, rgba(189,144,80,.5) 50%, transparent 50%);
+      background-size: 1px 12px;
+      background-repeat: repeat-y;
+    }
   </style>
 </head>
 
-<body class="font-sans bg-brand-50 text-slate-800 antialiased">
+<body class="font-sans bg-ivory-50 text-ink-900 antialiased">
 
-  <!-- ヘッダー -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-brand-100">
+  <!-- ============ ヘッダー ============ -->
+  <header class="sticky top-0 z-40 bg-ivory-50/90 backdrop-blur border-b border-ivory-200">
     <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-      <a href="#top" class="font-serif font-bold text-xl tracking-wide text-brand-700">Lumière</a>
-      <nav class="hidden md:flex items-center gap-6 text-sm">
-        <a href="#features" class="hover:text-brand-600">こだわり</a>
-        <a href="#menu" class="hover:text-brand-600">メニュー</a>
-        <a href="#voice" class="hover:text-brand-600">お客様の声</a>
-        <a href="#faq" class="hover:text-brand-600">FAQ</a>
-        <a href="#reserve" class="px-4 py-2 rounded-full bg-brand-600 text-white text-xs hover:bg-brand-700">無料カウンセリング</a>
+      <a href="#top" class="flex items-baseline gap-2">
+        <span class="font-en italic text-xl text-gold-600">Luce</span>
+        <span class="hidden sm:inline text-[10px] tracking-[0.3em] text-ink-700">BEAUTY SALON</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-xs tracking-wider text-ink-700">
+        <a href="#problems" class="hover:text-gold-600">お悩み</a>
+        <a href="#reasons" class="hover:text-gold-600">選ばれる理由</a>
+        <a href="#menu" class="hover:text-gold-600">メニュー</a>
+        <a href="#voice" class="hover:text-gold-600">お客様の声</a>
+        <a href="#flow" class="hover:text-gold-600">ご来店の流れ</a>
+        <a href="#faq" class="hover:text-gold-600">FAQ</a>
+        <a href="#reserve"
+           class="ml-2 px-4 py-2 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-white tracking-widest hover:shadow-md">
+          無料体験予約
+        </a>
       </nav>
     </div>
   </header>
 
   <main id="top">
 
-    <!-- ヒーロー -->
-    <section class="relative isolate">
-      <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=1600&q=80"
+    <!-- ============ FV ============ -->
+    <section class="relative isolate overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1800&q=80"
            alt="" loading="eager"
            class="absolute inset-0 w-full h-full object-cover">
-      <div class="absolute inset-0 bg-gradient-to-r from-brand-900/60 via-brand-900/30 to-transparent"></div>
-      <div class="relative max-w-6xl mx-auto px-4 py-28 md:py-40 text-white">
-        <p class="text-sm tracking-[0.3em] text-brand-100">PRIVATE BEAUTY SALON</p>
-        <h1 class="mt-3 font-serif text-3xl md:text-5xl font-bold leading-tight">
-          自分史上、<br class="md:hidden">最高の肌へ。
+      <div class="absolute inset-0 bg-gradient-to-r from-ivory-50/85 via-ivory-50/55 to-ivory-50/10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-ivory-50/70 via-transparent to-transparent"></div>
+
+      <div class="relative max-w-6xl mx-auto px-5 pt-20 pb-24 md:pt-32 md:pb-40">
+        <p class="font-en italic text-gold-600 text-sm md:text-base tracking-widest">— Luce Beauty Salon —</p>
+        <h1 class="mt-5 font-serif text-[2rem] leading-[1.4] md:text-6xl md:leading-[1.3] font-medium text-ink-900">
+          鏡の中の私に、<br>
+          ときめく毎日へ。
         </h1>
-        <p class="mt-5 text-base md:text-lg text-white/90 max-w-xl leading-relaxed">
-          完全予約制・お一人様のための時間。<br>
-          経験10年以上のセラピストが、あなただけの美しさをデザインします。
+        <p class="mt-6 text-sm md:text-lg text-ink-700 leading-loose max-w-md md:max-w-xl">
+          30代の肌を、一番美しい状態へ整える。<br>
+          完全個室・カウンセリング重視の<br class="md:hidden">
+          フェイシャル専門サロン。
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#reserve" class="px-6 py-3 rounded-full bg-white text-brand-700 font-bold shadow-lg hover:shadow-xl">
-            無料カウンセリングを予約する →
+
+        <div class="mt-10 flex flex-col sm:flex-row gap-3">
+          <a href="#reserve"
+             class="inline-flex items-center justify-center px-8 py-4 rounded-full
+                    bg-gradient-to-br from-gold-400 to-gold-600 text-white font-medium tracking-widest
+                    shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition">
+            無料体験を予約する
+            <span class="ml-2">→</span>
           </a>
-          <a href="#menu" class="px-6 py-3 rounded-full border border-white/70 text-white">メニューを見る</a>
+          <a href="#menu"
+             class="inline-flex items-center justify-center px-8 py-4 rounded-full
+                    border border-gold-500 text-gold-700 tracking-widest hover:bg-ivory-100">
+            メニューを見る
+          </a>
         </div>
-      </div>
-    </section>
 
-    <!-- こだわり -->
-    <section id="features" class="py-16 md:py-24">
-      <div class="max-w-6xl mx-auto px-4">
-        <p class="text-center text-xs tracking-[0.3em] text-brand-600">OUR COMMITMENT</p>
-        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">3つのこだわり</h2>
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
-          <div class="p-8 bg-white rounded-3xl shadow-sm">
-            <div class="w-12 h-12 rounded-full bg-brand-100 text-brand-700 grid place-items-center font-serif font-bold text-lg">01</div>
-            <h3 class="mt-5 font-bold text-lg">完全個室・お一人様空間</h3>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed">他のお客様と顔を合わせない、完全プライベートな空間。リラックスしてお過ごしいただけます。</p>
-          </div>
-          <div class="p-8 bg-white rounded-3xl shadow-sm">
-            <div class="w-12 h-12 rounded-full bg-brand-100 text-brand-700 grid place-items-center font-serif font-bold text-lg">02</div>
-            <h3 class="mt-5 font-bold text-lg">医療連携の安心ケア</h3>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed">提携クリニックの監修のもと、肌診断から最適なメニューをご提案いたします。</p>
-          </div>
-          <div class="p-8 bg-white rounded-3xl shadow-sm">
-            <div class="w-12 h-12 rounded-full bg-brand-100 text-brand-700 grid place-items-center font-serif font-bold text-lg">03</div>
-            <h3 class="mt-5 font-bold text-lg">国産オーガニック処方</h3>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed">敏感肌の方にも安心の国産オーガニック化粧品のみを使用。妊娠中の方もご利用可能です。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- メニュー -->
-    <section id="menu" class="py-16 md:py-24 bg-white">
-      <div class="max-w-6xl mx-auto px-4">
-        <p class="text-center text-xs tracking-[0.3em] text-brand-600">MENU</p>
-        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">人気のコース</h2>
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
-          <article class="rounded-3xl overflow-hidden bg-brand-50">
-            <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=800&q=80" alt="" loading="lazy" class="w-full h-48 object-cover">
-            <div class="p-6">
-              <h3 class="font-bold text-lg">ベーシックフェイシャル</h3>
-              <p class="mt-1 text-xs text-slate-500">60min</p>
-              <p class="mt-3 text-sm text-slate-600">毛穴ケア + 保湿ケアの定番コース。</p>
-              <p class="mt-4 font-serif text-2xl text-brand-700">¥9,800<span class="text-sm text-slate-500">〜</span></p>
-            </div>
-          </article>
-          <article class="rounded-3xl overflow-hidden bg-brand-50">
-            <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800&q=80" alt="" loading="lazy" class="w-full h-48 object-cover">
-            <div class="p-6">
-              <h3 class="font-bold text-lg">プレミアムリフトアップ</h3>
-              <p class="mt-1 text-xs text-slate-500">90min</p>
-              <p class="mt-3 text-sm text-slate-600">独自ハンドテクニックでお顔をキュッと引き上げ。</p>
-              <p class="mt-4 font-serif text-2xl text-brand-700">¥16,500<span class="text-sm text-slate-500">〜</span></p>
-            </div>
-          </article>
-          <article class="rounded-3xl overflow-hidden bg-brand-50">
-            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80" alt="" loading="lazy" class="w-full h-48 object-cover">
-            <div class="p-6">
-              <h3 class="font-bold text-lg">ブライダルトータルケア</h3>
-              <p class="mt-1 text-xs text-slate-500">120min</p>
-              <p class="mt-3 text-sm text-slate-600">挙式に向けたフェイシャル + ボディケア。</p>
-              <p class="mt-4 font-serif text-2xl text-brand-700">¥24,000<span class="text-sm text-slate-500">〜</span></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- お客様の声 -->
-    <section id="voice" class="py-16 md:py-24">
-      <div class="max-w-6xl mx-auto px-4">
-        <p class="text-center text-xs tracking-[0.3em] text-brand-600">VOICE</p>
-        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">お客様の声</h2>
-        <div class="mt-12 grid gap-6 md:grid-cols-2">
-          <blockquote class="p-8 bg-white rounded-3xl shadow-sm">
-            <p class="text-sm text-slate-700 leading-relaxed">「初回カウンセリングが本当に丁寧で、自分の肌に合ったケアを提案してくれました。3回通っただけでファンデの厚塗りが減りました。」</p>
-            <footer class="mt-4 text-xs text-slate-500">— Y.M さん / 30代 会社員</footer>
-          </blockquote>
-          <blockquote class="p-8 bg-white rounded-3xl shadow-sm">
-            <p class="text-sm text-slate-700 leading-relaxed">「ブライダルコースを利用しました。式当日のお肌が今までで一番きれいで、写真を見返すたびに嬉しくなります。」</p>
-            <footer class="mt-4 text-xs text-slate-500">— K.S さん / 20代 花嫁</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="py-16 md:py-24 bg-white">
-      <div class="max-w-3xl mx-auto px-4">
-        <p class="text-center text-xs tracking-[0.3em] text-brand-600">FAQ</p>
-        <h2 class="mt-2 text-center font-serif text-2xl md:text-3xl font-bold">よくあるご質問</h2>
-        <div class="mt-10 space-y-3">
-          <details class="p-5 bg-brand-50 rounded-2xl">
-            <summary class="font-bold cursor-pointer">敏感肌でも施術を受けられますか？</summary>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed">国産オーガニック処方の化粧品のみ使用しています。事前カウンセリングでパッチテストもお受けいただけます。</p>
-          </details>
-          <details class="p-5 bg-brand-50 rounded-2xl">
-            <summary class="font-bold cursor-pointer">予約はどのくらい前に取るべきですか？</summary>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed">完全予約制のため、土日は2〜3週間前のご予約をおすすめしています。</p>
-          </details>
-          <details class="p-5 bg-brand-50 rounded-2xl">
-            <summary class="font-bold cursor-pointer">支払い方法は？</summary>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed">現金 / 各種クレジットカード / QR決済に対応しています。</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 予約 -->
-    <section id="reserve" class="py-20 md:py-28 bg-gradient-to-br from-brand-700 to-brand-900 text-white">
-      <div class="max-w-3xl mx-auto px-4 text-center">
-        <p class="text-xs tracking-[0.3em] text-brand-100">FREE CONSULTATION</p>
-        <h2 class="mt-2 font-serif text-2xl md:text-3xl font-bold">まずは無料カウンセリングから</h2>
-        <p class="mt-4 text-white/85 leading-relaxed">
-          肌の状態をプロが診断し、あなたに最適なケアをご提案します。<br class="hidden md:block">
-          初回限定ベーシックコース 50%OFF をご利用いただけます。
+        <p class="mt-5 text-xs text-ink-700/80">
+          ＼初回限定／ 60分フェイシャル体験 <span class="font-bold text-gold-700">¥3,300</span>（通常¥12,000）
         </p>
-        <a href="#" class="inline-block mt-8 px-10 py-4 rounded-full bg-white text-brand-700 font-bold shadow-xl">
-          無料カウンセリングを予約する →
-        </a>
+      </div>
+    </section>
+
+    <!-- ============ お悩み ============ -->
+    <section id="problems" class="py-20 md:py-28 bg-ivory-100">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-gold-600 tracking-widest text-sm">Concerns</p>
+          <h2 class="mt-3 font-serif text-2xl md:text-4xl text-ink-900 leading-snug">
+            こんなお悩み、<br class="md:hidden">ありませんか？
+          </h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-gold-500"></span>
+        </div>
+
+        <ul class="mt-14 grid gap-4 md:grid-cols-2">
+          <li class="flex gap-4 items-start p-6 bg-white rounded-2xl shadow-sm">
+            <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-rose-100 text-rose-500 grid place-items-center text-xs">✓</span>
+            <p class="text-sm md:text-base text-ink-800 leading-relaxed">鏡を見るたび、<strong class="font-semibold">毛穴やくすみ</strong>が気になる</p>
+          </li>
+          <li class="flex gap-4 items-start p-6 bg-white rounded-2xl shadow-sm">
+            <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-rose-100 text-rose-500 grid place-items-center text-xs">✓</span>
+            <p class="text-sm md:text-base text-ink-800 leading-relaxed">30代に入って、<strong class="font-semibold">肌の元気が落ちた</strong>気がする</p>
+          </li>
+          <li class="flex gap-4 items-start p-6 bg-white rounded-2xl shadow-sm">
+            <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-rose-100 text-rose-500 grid place-items-center text-xs">✓</span>
+            <p class="text-sm md:text-base text-ink-800 leading-relaxed">市販のスキンケアでは、<strong class="font-semibold">物足りなさ</strong>を感じている</p>
+          </li>
+          <li class="flex gap-4 items-start p-6 bg-white rounded-2xl shadow-sm">
+            <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-rose-100 text-rose-500 grid place-items-center text-xs">✓</span>
+            <p class="text-sm md:text-base text-ink-800 leading-relaxed">他のサロンに通っても<strong class="font-semibold">効果を実感できなかった</strong></p>
+          </li>
+          <li class="flex gap-4 items-start p-6 bg-white rounded-2xl shadow-sm">
+            <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-rose-100 text-rose-500 grid place-items-center text-xs">✓</span>
+            <p class="text-sm md:text-base text-ink-800 leading-relaxed"><strong class="font-semibold">ほうれい線・たるみ</strong>などのエイジングサインが気になり始めた</p>
+          </li>
+          <li class="flex gap-4 items-start p-6 bg-white rounded-2xl shadow-sm">
+            <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-rose-100 text-rose-500 grid place-items-center text-xs">✓</span>
+            <p class="text-sm md:text-base text-ink-800 leading-relaxed">ファンデでも隠れない<strong class="font-semibold">肌の不調</strong>に自信が持てない</p>
+          </li>
+        </ul>
+
+        <div class="mt-14 text-center">
+          <p class="font-serif text-lg md:text-2xl text-ink-900 leading-relaxed">
+            その悩み、<span class="text-gold-700">Luce</span> で<br class="md:hidden">変えられます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 選ばれる3つの理由 ============ -->
+    <section id="reasons" class="py-20 md:py-32">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-gold-600 tracking-widest text-sm">Why Luce</p>
+          <h2 class="mt-3 font-serif text-2xl md:text-4xl text-ink-900 leading-snug">
+            Luce が選ばれる<br class="md:hidden">3つの理由
+          </h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-gold-500"></span>
+        </div>
+
+        <!-- 理由 01 -->
+        <div class="mt-16 md:mt-24 grid gap-8 md:grid-cols-2 md:items-center">
+          <div class="order-1">
+            <img src="https://images.unsplash.com/photo-1591343395082-e120087004b4?w=1000&q=80"
+                 alt="" loading="lazy"
+                 class="w-full aspect-[4/3] object-cover rounded-3xl shadow-md">
+          </div>
+          <div class="order-2 md:px-6">
+            <p class="font-en italic text-gold-500 text-3xl md:text-4xl">01</p>
+            <h3 class="mt-2 font-serif text-xl md:text-2xl text-ink-900 leading-snug">
+              経験10年以上のセラピストが<br>完全担当制でケア
+            </h3>
+            <span class="block mt-4 w-8 h-px bg-gold-500"></span>
+            <p class="mt-5 text-sm md:text-base text-ink-700 leading-loose">
+              毎回同じセラピストが、あなたの肌の変化を見守ります。
+              当サロンに在籍するのは、平均勤続10年以上のベテランのみ。
+              担当者があなたの肌を熟知しているからこそ、
+              季節やコンディションに合わせた最適なケアをお届けできます。
+            </p>
+          </div>
+        </div>
+
+        <!-- 理由 02 -->
+        <div class="mt-16 md:mt-24 grid gap-8 md:grid-cols-2 md:items-center">
+          <div class="order-1 md:order-2">
+            <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=1000&q=80"
+                 alt="" loading="lazy"
+                 class="w-full aspect-[4/3] object-cover rounded-3xl shadow-md">
+          </div>
+          <div class="order-2 md:order-1 md:px-6">
+            <p class="font-en italic text-gold-500 text-3xl md:text-4xl">02</p>
+            <h3 class="mt-2 font-serif text-xl md:text-2xl text-ink-900 leading-snug">
+              医療機関監修の<br>独自プロトコル
+            </h3>
+            <span class="block mt-4 w-8 h-px bg-gold-500"></span>
+            <p class="mt-5 text-sm md:text-base text-ink-700 leading-loose">
+              提携クリニックの皮膚科医監修のもと、Luce 独自のメソッドを開発。
+              一般的なエステでは扱えない高機能美容成分を、
+              正しい順序・最適な圧で肌に届けます。
+              一回の施術で実感、続けるほどに変わる肌をご体験ください。
+            </p>
+          </div>
+        </div>
+
+        <!-- 理由 03 -->
+        <div class="mt-16 md:mt-24 grid gap-8 md:grid-cols-2 md:items-center">
+          <div class="order-1">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1000&q=80"
+                 alt="" loading="lazy"
+                 class="w-full aspect-[4/3] object-cover rounded-3xl shadow-md">
+          </div>
+          <div class="order-2 md:px-6">
+            <p class="font-en italic text-gold-500 text-3xl md:text-4xl">03</p>
+            <h3 class="mt-2 font-serif text-xl md:text-2xl text-ink-900 leading-snug">
+              完全個室・お一人様空間<br>非日常の癒しを
+            </h3>
+            <span class="block mt-4 w-8 h-px bg-gold-500"></span>
+            <p class="mt-5 text-sm md:text-base text-ink-700 leading-loose">
+              施術ルームはすべて完全個室。他のお客様と顔を合わせることはありません。
+              天然アロマと厳選した音楽が満たす空間で、
+              日々の緊張から解き放たれる癒しのひとときを。
+              施術後にはハーブティーをご用意してお待ちしております。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 施術メニューと料金 ============ -->
+    <section id="menu" class="py-20 md:py-32 bg-rose-50">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-gold-600 tracking-widest text-sm">Menu &amp; Price</p>
+          <h2 class="mt-3 font-serif text-2xl md:text-4xl text-ink-900 leading-snug">
+            施術メニューと料金
+          </h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-gold-500"></span>
+          <p class="mt-6 text-sm md:text-base text-ink-700">
+            ※すべて完全個室・カウンセリング込み（税込価格）
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <!-- ベーシック -->
+          <article class="bg-white rounded-3xl overflow-hidden shadow-sm flex flex-col">
+            <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=900&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-48 object-cover">
+            <div class="p-7 flex-1 flex flex-col">
+              <p class="font-en italic text-gold-500">Basic</p>
+              <h3 class="mt-1 font-serif text-xl text-ink-900">ベーシック<br>フェイシャル</h3>
+              <p class="mt-4 text-sm text-ink-700 leading-relaxed">
+                毛穴ケア＋保湿の基本コース。<br>
+                初めての方におすすめです。
+              </p>
+              <ul class="mt-5 space-y-1.5 text-xs text-ink-700">
+                <li>・クレンジング／ピーリング</li>
+                <li>・トリートメントマスク</li>
+                <li>・ハンドマッサージ</li>
+              </ul>
+              <div class="mt-auto pt-6 border-t border-ivory-200">
+                <p class="text-xs text-ink-700/70">所要時間 60分</p>
+                <p class="mt-1 font-serif text-2xl text-gold-700">
+                  ¥12,000<span class="text-sm text-ink-700/70">〜</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- プレミアム（推奨） -->
+          <article class="bg-white rounded-3xl overflow-hidden shadow-lg flex flex-col relative md:-translate-y-2 ring-2 ring-gold-500">
+            <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-white text-xs tracking-wider">人気No.1</span>
+            <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=900&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-48 object-cover">
+            <div class="p-7 flex-1 flex flex-col">
+              <p class="font-en italic text-gold-500">Premium</p>
+              <h3 class="mt-1 font-serif text-xl text-ink-900">プレミアム<br>リフトアップ</h3>
+              <p class="mt-4 text-sm text-ink-700 leading-relaxed">
+                独自ハンドテクニックでお顔をキュッと引き上げ。即効性を実感したい方へ。
+              </p>
+              <ul class="mt-5 space-y-1.5 text-xs text-ink-700">
+                <li>・ベーシックの全工程</li>
+                <li>・リフトアップマッサージ</li>
+                <li>・ホット&コールドケア</li>
+                <li>・デコルテケア</li>
+              </ul>
+              <div class="mt-auto pt-6 border-t border-ivory-200">
+                <p class="text-xs text-ink-700/70">所要時間 90分</p>
+                <p class="mt-1 font-serif text-2xl text-gold-700">
+                  ¥18,000<span class="text-sm text-ink-700/70">〜</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- エイジング -->
+          <article class="bg-white rounded-3xl overflow-hidden shadow-sm flex flex-col">
+            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=80"
+                 alt="" loading="lazy"
+                 class="w-full h-48 object-cover">
+            <div class="p-7 flex-1 flex flex-col">
+              <p class="font-en italic text-gold-500">Aging Care</p>
+              <h3 class="mt-1 font-serif text-xl text-ink-900">エイジングケア<br>コース</h3>
+              <p class="mt-4 text-sm text-ink-700 leading-relaxed">
+                高機能美容液を導入。ほうれい線・たるみが気になる方へ。
+              </p>
+              <ul class="mt-5 space-y-1.5 text-xs text-ink-700">
+                <li>・プレミアムの全工程</li>
+                <li>・幹細胞美容液導入</li>
+                <li>・LED光フェイシャル</li>
+                <li>・首・肩トリートメント</li>
+              </ul>
+              <div class="mt-auto pt-6 border-t border-ivory-200">
+                <p class="text-xs text-ink-700/70">所要時間 120分</p>
+                <p class="mt-1 font-serif text-2xl text-gold-700">
+                  ¥24,000<span class="text-sm text-ink-700/70">〜</span>
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 体験キャンペーン -->
+        <div class="mt-14 p-8 md:p-10 rounded-3xl bg-gradient-to-br from-gold-500 to-gold-700 text-ivory-50 text-center shadow-lg">
+          <p class="font-en italic tracking-widest text-sm">First Trial</p>
+          <h3 class="mt-2 font-serif text-xl md:text-2xl">初回限定 60分フェイシャル体験</h3>
+          <p class="mt-4 font-serif text-3xl md:text-5xl">¥3,300<span class="text-base font-sans align-middle ml-2 line-through opacity-60">¥12,000</span></p>
+          <p class="mt-3 text-xs md:text-sm opacity-90">カウンセリング込み・勧誘一切なし／オンライン予約限定</p>
+          <a href="#reserve"
+             class="inline-block mt-6 px-8 py-3 rounded-full bg-white text-gold-700 font-medium tracking-widest hover:bg-ivory-100">
+            無料カウンセリング付きで予約 →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ お客様の声 ============ -->
+    <section id="voice" class="py-20 md:py-32">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-gold-600 tracking-widest text-sm">Voice</p>
+          <h2 class="mt-3 font-serif text-2xl md:text-4xl text-ink-900 leading-snug">お客様の声</h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-gold-500"></span>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+
+          <article class="p-7 rounded-3xl bg-ivory-100">
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80"
+                   alt="" loading="lazy"
+                   class="w-14 h-14 rounded-full object-cover ring-2 ring-gold-300">
+              <div>
+                <p class="font-serif text-base text-ink-900">M.Y さん（34歳）</p>
+                <p class="text-xs text-ink-700/70">会社員 / 港区</p>
+              </div>
+            </div>
+            <div class="mt-5 text-gold-500 text-sm">★★★★★</div>
+            <p class="mt-3 text-sm text-ink-800 leading-loose">
+              「30代に入ってから感じていた肌の重さが、
+              通い始めて2回目で軽くなったのを実感しました。
+              ファンデーションを薄塗りにできるようになり、すっぴんに自信が持てました。」
+            </p>
+          </article>
+
+          <article class="p-7 rounded-3xl bg-ivory-100">
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80"
+                   alt="" loading="lazy"
+                   class="w-14 h-14 rounded-full object-cover ring-2 ring-gold-300">
+              <div>
+                <p class="font-serif text-base text-ink-900">K.S さん（38歳）</p>
+                <p class="text-xs text-ink-700/70">経営者 / 渋谷区</p>
+              </div>
+            </div>
+            <div class="mt-5 text-gold-500 text-sm">★★★★★</div>
+            <p class="mt-3 text-sm text-ink-800 leading-loose">
+              「複数のサロンを経験してきましたが、Luce のカウンセリングの丁寧さは別格でした。
+              無理な勧誘もなく、自分のペースで通えるのが嬉しいです。
+              担当の方が肌の変化に気付いてくれるのも安心。」
+            </p>
+          </article>
+
+          <article class="p-7 rounded-3xl bg-ivory-100">
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&q=80"
+                   alt="" loading="lazy"
+                   class="w-14 h-14 rounded-full object-cover ring-2 ring-gold-300">
+              <div>
+                <p class="font-serif text-base text-ink-900">A.T さん（32歳）</p>
+                <p class="text-xs text-ink-700/70">主婦 / 世田谷区</p>
+              </div>
+            </div>
+            <div class="mt-5 text-gold-500 text-sm">★★★★★</div>
+            <p class="mt-3 text-sm text-ink-800 leading-loose">
+              「結婚式に向けてブライダル前にお世話になりました。
+              当日のお肌の調子が今までで一番よく、写真映りも大満足。
+              夫からも『キレイ』と言ってもらえて、本当に通って良かったです。」
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ご来店の流れ ============ -->
+    <section id="flow" class="py-20 md:py-32 bg-ivory-100">
+      <div class="max-w-4xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-gold-600 tracking-widest text-sm">Flow</p>
+          <h2 class="mt-3 font-serif text-2xl md:text-4xl text-ink-900 leading-snug">ご来店の流れ</h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-gold-500"></span>
+        </div>
+
+        <ol class="mt-14 space-y-10">
+
+          <li class="flex gap-5">
+            <div class="shrink-0 flex flex-col items-center">
+              <span class="grid place-items-center w-12 h-12 rounded-full bg-white ring-1 ring-gold-500 font-en italic text-gold-600">01</span>
+              <span class="step-line w-px flex-1 mt-2"></span>
+            </div>
+            <div class="pb-2">
+              <h3 class="font-serif text-lg md:text-xl text-ink-900">ご予約</h3>
+              <p class="mt-3 text-sm md:text-base text-ink-700 leading-loose">
+                公式サイトの予約フォーム、もしくはお電話より24時間受付中。
+                ご希望の日時とコースをお知らせください。
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-5">
+            <div class="shrink-0 flex flex-col items-center">
+              <span class="grid place-items-center w-12 h-12 rounded-full bg-white ring-1 ring-gold-500 font-en italic text-gold-600">02</span>
+              <span class="step-line w-px flex-1 mt-2"></span>
+            </div>
+            <div class="pb-2">
+              <h3 class="font-serif text-lg md:text-xl text-ink-900">ご来店・カウンセリング</h3>
+              <p class="mt-3 text-sm md:text-base text-ink-700 leading-loose">
+                ご来店後、専用のカウンセリングルームへご案内。
+                肌診断機を使い、お肌の状態を客観的に把握。
+                お悩み・ご希望をうかがい、当日の施術プランをご提案します（約20分）。
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-5">
+            <div class="shrink-0 flex flex-col items-center">
+              <span class="grid place-items-center w-12 h-12 rounded-full bg-white ring-1 ring-gold-500 font-en italic text-gold-600">03</span>
+              <span class="step-line w-px flex-1 mt-2"></span>
+            </div>
+            <div class="pb-2">
+              <h3 class="font-serif text-lg md:text-xl text-ink-900">施術</h3>
+              <p class="mt-3 text-sm md:text-base text-ink-700 leading-loose">
+                完全個室にて、選んでいただいたコースを施術。
+                心地よいアロマと音楽の中、日常を忘れるひとときをお過ごしください。
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-5">
+            <div class="shrink-0 flex flex-col items-center">
+              <span class="grid place-items-center w-12 h-12 rounded-full bg-white ring-1 ring-gold-500 font-en italic text-gold-600">04</span>
+            </div>
+            <div>
+              <h3 class="font-serif text-lg md:text-xl text-ink-900">アフターケア・次回ご提案</h3>
+              <p class="mt-3 text-sm md:text-base text-ink-700 leading-loose">
+                ハーブティーをお出ししながら、ご自宅でのケアと次回の最適なタイミングをご案内。
+                強引な勧誘は一切いたしませんのでご安心ください。
+              </p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="py-20 md:py-32">
+      <div class="max-w-3xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-gold-600 tracking-widest text-sm">FAQ</p>
+          <h2 class="mt-3 font-serif text-2xl md:text-4xl text-ink-900 leading-snug">よくあるご質問</h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-gold-500"></span>
+        </div>
+
+        <div class="mt-12 space-y-3">
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-ivory-100 open:bg-white open:ring-1 open:ring-gold-300">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-ink-900 pr-4">
+                <span class="font-en italic text-gold-600 mr-2">Q.</span>敏感肌でも施術を受けられますか？
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-gold-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-ink-700 leading-loose">
+              はい、ご利用いただけます。Luce では国産オーガニック処方の化粧品のみを使用しており、
+              事前カウンセリングでパッチテストもお受けいただけます。皮膚科治療中の方は、念のため担当医にご相談のうえご予約ください。
+            </p>
+          </details>
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-ivory-100 open:bg-white open:ring-1 open:ring-gold-300">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-ink-900 pr-4">
+                <span class="font-en italic text-gold-600 mr-2">Q.</span>妊娠中でも施術を受けられますか？
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-gold-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-ink-700 leading-loose">
+              安定期（16週以降）の方は、マタニティ専用のコースをご用意しております。
+              使用するアロマ・成分も妊婦様に配慮したものに切り替えますので、安心してお越しください。
+              主治医からの許可をいただいていることが条件となります。
+            </p>
+          </details>
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-ivory-100 open:bg-white open:ring-1 open:ring-gold-300">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-ink-900 pr-4">
+                <span class="font-en italic text-gold-600 mr-2">Q.</span>男性も利用できますか？
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-gold-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-ink-700 leading-loose">
+              申し訳ございませんが、Luce は女性専用サロンとして運営しております。
+              提携サロンのご紹介は可能ですので、お問い合わせよりご連絡ください。
+            </p>
+          </details>
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-ivory-100 open:bg-white open:ring-1 open:ring-gold-300">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-ink-900 pr-4">
+                <span class="font-en italic text-gold-600 mr-2">Q.</span>どのくらいの頻度で通うのが効果的ですか？
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-gold-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-ink-700 leading-loose">
+              理想は2〜4週間に1度のペースです。お肌のターンオーバーに合わせた周期で通っていただくことで、
+              より変化を実感しやすくなります。お忙しい方は月1度のご来店から始める方も多いです。
+              初回カウンセリング時にあなたに合ったペースをご提案します。
+            </p>
+          </details>
+
+          <details class="group p-5 md:p-6 rounded-2xl bg-ivory-100 open:bg-white open:ring-1 open:ring-gold-300">
+            <summary class="flex justify-between items-center cursor-pointer">
+              <span class="font-serif text-base md:text-lg text-ink-900 pr-4">
+                <span class="font-en italic text-gold-600 mr-2">Q.</span>当日キャンセル・変更は可能ですか？
+              </span>
+              <span class="faq-icon shrink-0 w-6 h-6 grid place-items-center text-gold-600 text-xl">+</span>
+            </summary>
+            <p class="mt-4 text-sm md:text-base text-ink-700 leading-loose">
+              ご予約の前々日まではキャンセル料はかかりません。前日は施術料の50%、当日は100%のキャンセル料を頂戴しております。
+              急な体調不良など、やむを得ない事情の場合はご相談ください。
+            </p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 予約フォーム ============ -->
+    <section id="reserve" class="py-20 md:py-32 bg-gradient-to-b from-ivory-50 via-rose-50 to-ivory-100">
+      <div class="max-w-3xl mx-auto px-5">
+        <div class="text-center">
+          <p class="font-en italic text-gold-600 tracking-widest text-sm">Reservation</p>
+          <h2 class="mt-3 font-serif text-2xl md:text-4xl text-ink-900 leading-snug">
+            無料体験のご予約
+          </h2>
+          <span class="block mt-6 mx-auto w-10 h-px bg-gold-500"></span>
+          <p class="mt-6 text-sm md:text-base text-ink-700 leading-loose">
+            初回限定 60分フェイシャル体験を <strong class="text-gold-700 font-bold">¥3,300</strong> でご案内。<br class="hidden md:block">
+            必要事項をご入力のうえ送信ください。<br>
+            24時間以内に担当者よりご連絡いたします。
+          </p>
+        </div>
+
+        <form action="#" method="post"
+              class="mt-12 p-6 md:p-10 bg-white rounded-3xl shadow-lg space-y-5"
+              onsubmit="event.preventDefault(); alert('ポートフォリオサンプルのため、フォームの送信機能は実装されていません。'); return false;">
+
+          <div>
+            <label for="f-name" class="block text-sm font-medium text-ink-800">
+              お名前 <span class="text-rose-500 text-xs">必須</span>
+            </label>
+            <input id="f-name" name="name" type="text" required placeholder="山田 花子"
+                   class="mt-2 w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50
+                          focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-300/40 outline-none transition">
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-2">
+            <div>
+              <label for="f-email" class="block text-sm font-medium text-ink-800">
+                メールアドレス <span class="text-rose-500 text-xs">必須</span>
+              </label>
+              <input id="f-email" name="email" type="email" required placeholder="example@mail.com"
+                     class="mt-2 w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50
+                            focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-300/40 outline-none transition">
+            </div>
+            <div>
+              <label for="f-tel" class="block text-sm font-medium text-ink-800">
+                電話番号 <span class="text-rose-500 text-xs">必須</span>
+              </label>
+              <input id="f-tel" name="tel" type="tel" required placeholder="090-1234-5678"
+                     class="mt-2 w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50
+                            focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-300/40 outline-none transition">
+            </div>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-2">
+            <div>
+              <label for="f-date" class="block text-sm font-medium text-ink-800">
+                ご希望日 <span class="text-rose-500 text-xs">必須</span>
+              </label>
+              <input id="f-date" name="date" type="date" required
+                     class="mt-2 w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50
+                            focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-300/40 outline-none transition">
+            </div>
+            <div>
+              <label for="f-time" class="block text-sm font-medium text-ink-800">ご希望時間帯</label>
+              <select id="f-time" name="time"
+                      class="mt-2 w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50
+                             focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-300/40 outline-none transition">
+                <option value="">選択してください</option>
+                <option>10:00 - 12:00</option>
+                <option>12:00 - 14:00</option>
+                <option>14:00 - 16:00</option>
+                <option>16:00 - 18:00</option>
+                <option>18:00 - 20:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="f-course" class="block text-sm font-medium text-ink-800">ご希望コース</label>
+            <select id="f-course" name="course"
+                    class="mt-2 w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50
+                           focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-300/40 outline-none transition">
+              <option>初回限定 60分フェイシャル体験 ¥3,300</option>
+              <option>ベーシックフェイシャル ¥12,000</option>
+              <option>プレミアムリフトアップ ¥18,000</option>
+              <option>エイジングケアコース ¥24,000</option>
+              <option>まずは相談したい</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="f-msg" class="block text-sm font-medium text-ink-800">ご相談・ご質問（任意）</label>
+            <textarea id="f-msg" name="message" rows="4" placeholder="お肌のお悩みや気になることをご自由にお書きください"
+                      class="mt-2 w-full px-4 py-3 rounded-xl border border-ivory-200 bg-ivory-50
+                             focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-300/40 outline-none transition"></textarea>
+          </div>
+
+          <label class="flex items-start gap-3 text-sm text-ink-700 cursor-pointer">
+            <input type="checkbox" required class="mt-1 accent-gold-500">
+            <span><a href="#" class="underline hover:text-gold-700">プライバシーポリシー</a>に同意のうえ送信します</span>
+          </label>
+
+          <button type="submit"
+                  class="w-full py-4 rounded-full bg-gradient-to-br from-gold-400 to-gold-600
+                         text-white font-medium tracking-widest shadow-lg hover:shadow-xl
+                         hover:-translate-y-0.5 transition">
+            この内容で予約を申し込む →
+          </button>
+
+          <p class="text-center text-xs text-ink-700/70">
+            ※24時間以内に担当者よりご連絡いたします<br>
+            ※ご予約は仮申込のため、確定はメール返信後となります
+          </p>
+        </form>
       </div>
     </section>
 
   </main>
 
-  <footer class="py-10 border-t border-brand-100 text-center text-xs text-slate-500">
-    <p>© 2026 Lumière. ポートフォリオサンプル</p>
+  <!-- ============ フッター ============ -->
+  <footer class="py-12 bg-ink-900 text-ivory-100">
+    <div class="max-w-6xl mx-auto px-5 grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="font-en italic text-2xl text-gold-300">Luce</p>
+        <p class="mt-1 text-[10px] tracking-[0.3em] text-ivory-200/70">BEAUTY SALON</p>
+        <p class="mt-5 text-xs leading-relaxed text-ivory-200/80">
+          30代の肌を、一番美しい状態へ整える。<br>
+          完全個室・カウンセリング重視の<br>
+          フェイシャル専門サロン。
+        </p>
+      </div>
+      <div class="text-sm">
+        <p class="font-serif text-gold-300">店舗情報</p>
+        <dl class="mt-3 space-y-2 text-xs text-ivory-200/80">
+          <div><dt class="inline text-ivory-200/60">住所：</dt><dd class="inline">東京都港区南青山X-X-X Luceビル 3F</dd></div>
+          <div><dt class="inline text-ivory-200/60">最寄駅：</dt><dd class="inline">表参道駅 A4出口より徒歩3分</dd></div>
+          <div><dt class="inline text-ivory-200/60">営業時間：</dt><dd class="inline">10:00 - 20:00</dd></div>
+          <div><dt class="inline text-ivory-200/60">定休日：</dt><dd class="inline">毎週水曜・第2火曜</dd></div>
+          <div><dt class="inline text-ivory-200/60">TEL：</dt><dd class="inline">03-XXXX-XXXX</dd></div>
+        </dl>
+      </div>
+      <div class="text-sm">
+        <p class="font-serif text-gold-300">メニュー</p>
+        <ul class="mt-3 space-y-2 text-xs text-ivory-200/80">
+          <li><a href="#problems" class="hover:text-gold-300">お悩み</a></li>
+          <li><a href="#reasons" class="hover:text-gold-300">選ばれる理由</a></li>
+          <li><a href="#menu" class="hover:text-gold-300">メニュー・料金</a></li>
+          <li><a href="#voice" class="hover:text-gold-300">お客様の声</a></li>
+          <li><a href="#flow" class="hover:text-gold-300">ご来店の流れ</a></li>
+          <li><a href="#faq" class="hover:text-gold-300">よくあるご質問</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-12 text-center text-[10px] tracking-widest text-ivory-200/50">
+      © 2026 Luce Beauty Salon. PORTFOLIO SAMPLE.
+    </p>
   </footer>
 
-  <!-- 固定フッターCTA -->
-  <div class="fixed bottom-0 inset-x-0 z-50 p-3 bg-white/95 backdrop-blur border-t border-brand-100 md:left-auto md:right-6 md:bottom-6 md:p-0 md:border-0 md:bg-transparent md:backdrop-blur-0">
+  <!-- ============ 固定フッターCTA ============ -->
+  <div class="fixed bottom-0 inset-x-0 z-50 p-3
+              bg-ivory-50/95 backdrop-blur border-t border-ivory-200
+              md:left-auto md:right-6 md:bottom-6 md:p-0 md:border-0 md:bg-transparent md:backdrop-blur-0">
     <a href="#reserve"
-       class="block w-full md:w-auto text-center px-6 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-lg md:shadow-xl">
-      無料カウンセリング予約
+       class="block w-full md:w-auto text-center px-7 py-3 rounded-full
+              bg-gradient-to-br from-gold-400 to-gold-600 text-white
+              font-medium tracking-widest shadow-lg md:shadow-xl
+              hover:-translate-y-0.5 transition">
+      無料体験を予約する
     </a>
   </div>
 
